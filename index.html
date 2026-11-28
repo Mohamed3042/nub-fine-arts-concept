@@ -1,36 +1,906 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>تصوّر مقترح لصفحة كلية الفنون الجميلة</title>
-<style>
-  html, body { height: 100%; margin: 0; }
-  body {
-    display: grid; place-items: center;
-    background:
-      radial-gradient(60vmax 46vmax at 50% 0%, rgba(255, 190, 110, 0.16), rgba(255, 190, 110, 0) 70%),
-      #15171c;
-    color: #f3ead9;
-    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
-    text-align: center;
-  }
-  main { padding: 2rem 1.5rem; max-width: 34rem; }
-  .lamp { width: 3px; height: 14vh; margin: 0 auto 2.5rem; background: #0a0b0d; position: fixed; top: 0; left: 50%; }
-  h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.5; margin: 0 0 1rem; font-weight: 800; }
-  h1::after { content: ""; display: block; width: 4.5rem; height: 5px; margin: 0.9rem auto 0; background: #ffc72c; border-radius: 2px; }
-  p { font-size: 1.1rem; line-height: 2; margin: 0 0 0.6rem; color: #d9cfbd; }
-  small { display: block; margin-top: 2rem; font-size: 0.9rem; color: #a59c8c; line-height: 1.9; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>كلية الفنون الجميلة · جامعة النهضة ببني سويف</title>
+  <meta name="description" content="8 برامج في 3 أقسام، من النحت والتصوير إلى الرسوم المتحركة والعمارة الداخلية.">
+  <meta name="theme-color" content="#16171c">
+  <link rel="preload" href="assets/fonts/Alexandria.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Tajawal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    /* Marks that scripts run, so the lights may start off and switch on.
+       If site.js never runs, the failsafe turns every light on after 4 s. */
+    (function (d) {
+      d.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.__nubLights) d.documentElement.classList.add('lights-failsafe'); }, 4000);
+    })(document);
+  </script>
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="lamp" aria-hidden="true"></div>
-<main>
-  <h1>تصوّر مقترح لصفحة كلية الفنون الجميلة</h1>
-  <p>الصفحة قيد التجهيز الآن، وتُنشر على هذا الرابط خلال ساعات.</p>
-  <p>أعد فتح الرابط لاحقًا.</p>
-  <small>تصوّر تصميمي مقترح · ليس الموقع الرسمي للجامعة</small>
-</main>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <div class="masthead" data-masthead>
+    <!-- ═══ 10-concept-strip ═══ -->
+<p class="concept-strip">
+  <span class="concept-strip__text concept-strip__text--long">تصوّر تصميمي مقترح لصفحة كلية الفنون الجميلة · ليس الموقع الرسمي للجامعة</span>
+  <span class="concept-strip__text concept-strip__text--short">تصوّر تصميمي مقترح · ليس الموقع الرسمي للجامعة</span>
+  <a class="concept-strip__link" href="handover.html">ملاحظات التنفيذ</a>
+</p>
+    <!-- ═══ 11-header ═══ -->
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="brand" href="https://www.nub.edu.eg/ar/">
+      <img class="brand__logo" src="assets/img/brand/logo-nub-white.svg" width="127" height="154" alt="جامعة النهضة ببني سويف">
+      <span class="brand__rule" aria-hidden="true"></span>
+      <span class="brand__faculty">كلية الفنون الجميلة</span>
+    </a>
+    <nav class="site-nav" aria-label="أقسام الصفحة">
+      <ul class="site-nav__list">
+        <li><a href="#programs">البرامج</a></li>
+        <li><a href="#workshops">الورش</a></li>
+        <li><a href="#life">الحياة في الكلية</a></li>
+        <li><a href="#admission">القبول</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--outline btn--small site-header__apply" href="https://apply.nub.edu.eg/">قدّم الآن</a>
+  </div>
+</header>
+  </div>
+  <main id="main" tabindex="-1">
+    <!-- ═══ 12-hero ═══ -->
+<section class="hero room" id="hero" aria-labelledby="hero-title" data-room>
+  <div class="hero__inner">
+    <div class="hero__text">
+      <p class="hero__label">جامعة النهضة ببني سويف</p>
+      <h1 class="hero__title display" id="hero-title"><span>هنا تصير</span> <span>الموهبة مهنة</span></h1>
+      <span class="underline-mark" aria-hidden="true"></span>
+      <p class="hero__line">8 برامج في 3 أقسام، من النحت والتصوير إلى الرسوم المتحركة والعمارة الداخلية.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#programs">اكتشف برنامجك</a>
+        <a class="btn btn--outline" href="#admission">شروط القبول</a>
+      </div>
+    </div>
+
+    <!--
+      The salon hang. Every exhibit is one self-contained block: swap a work by editing its block.
+      Desktop position, in units of 1/860 of the wall's width (the wall is 470 units tall; see 12-hero.css):
+        --x   distance from the wall's right end (inline start) to the frame
+        --w   frame's outer width
+        --top frame's top edge, measured from the top of the wall
+      Wide screens (1600 px and up): the wall is 1000 units wide, a fifth frame joins, and --xw, --ww replace --x, --w where given.
+      Phone (swipe row): --wm frame width and --dm drop below the lamp, in px; --om its place in the row.
+      --ar is the picture's own width / height (from site/assets/img/works/SOURCES.md).
+      --i is the order in which the lamps switch on.
+      .exhibit--wide hangs on wide walls and in the phone row only.
+    -->
+    <div class="hang" data-hang>
+      <div class="hang__scroller" tabindex="0" role="group" aria-label="من أعمال الطلاب">
+        <div class="hang__wall">
+          <span class="track" aria-hidden="true"></span>
+
+          <figure class="exhibit" tabindex="0" data-exhibit style="--x:0; --w:122; --top:150; --ar:0.548; --wm:120; --dm:40; --i:5">
+            <span class="exhibit__lamp" aria-hidden="true"></span>
+            <span class="exhibit__cone" aria-hidden="true"></span>
+            <span class="exhibit__pool" aria-hidden="true"></span>
+            <div class="frame frame--black">
+              <picture>
+                <source type="image/webp" srcset="assets/img/works/linocut-portrait-1-467.webp 467w">
+                <img class="frame__work" src="assets/img/works/linocut-portrait-1-467.jpg" width="467" height="852" decoding="async" alt="من أعمال الطلاب، معرض «بداية 1»، ديسمبر 2022: وجه فتاة مبتسمة بالأبيض والأسود">
+              </picture>
+              <span class="frame__light" aria-hidden="true"></span>
+            </div>
+            <figcaption class="museum-label"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>معرض «بداية 1» · ديسمبر 2022</span></figcaption>
+          </figure>
+
+          <figure class="exhibit" tabindex="0" data-exhibit style="--x:146; --w:118; --top:226; --ar:0.696; --wm:130; --dm:70; --i:4">
+            <span class="exhibit__lamp" aria-hidden="true"></span>
+            <span class="exhibit__cone" aria-hidden="true"></span>
+            <span class="exhibit__pool" aria-hidden="true"></span>
+            <div class="frame frame--brass">
+              <picture>
+                <source type="image/webp" srcset="assets/img/works/cloth-orange-415.webp 415w">
+                <img class="frame__work" src="assets/img/works/cloth-orange-415.jpg" width="415" height="596" loading="lazy" decoding="async" alt="من أعمال الطلاب، معرض «بداية 1»، ديسمبر 2022: قماش برتقالي معقود حول قماش أزرق مربّع">
+              </picture>
+              <span class="frame__light" aria-hidden="true"></span>
+            </div>
+            <figcaption class="museum-label"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>معرض «بداية 1» · ديسمبر 2022</span></figcaption>
+          </figure>
+
+          <figure class="exhibit" tabindex="0" data-exhibit style="--x:288; --w:118; --top:168; --ar:0.599; --wm:120; --dm:36; --i:3">
+            <span class="exhibit__lamp" aria-hidden="true"></span>
+            <span class="exhibit__cone" aria-hidden="true"></span>
+            <span class="exhibit__pool" aria-hidden="true"></span>
+            <div class="frame frame--black">
+              <picture>
+                <source type="image/webp" srcset="assets/img/works/linocut-portrait-2-504.webp 504w">
+                <img class="frame__work" src="assets/img/works/linocut-portrait-2-504.jpg" width="504" height="841" loading="lazy" decoding="async" alt="من أعمال الطلاب، معرض «بداية 1»، ديسمبر 2022: وجه رجل يخرج من خلفية سوداء">
+              </picture>
+              <span class="frame__light" aria-hidden="true"></span>
+            </div>
+            <figcaption class="museum-label"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>معرض «بداية 1» · ديسمبر 2022</span></figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--wide" tabindex="0" data-exhibit style="--x:430; --w:100; --top:236; --ar:0.731; --wm:110; --dm:84; --i:2">
+            <span class="exhibit__lamp" aria-hidden="true"></span>
+            <span class="exhibit__cone" aria-hidden="true"></span>
+            <span class="exhibit__pool" aria-hidden="true"></span>
+            <div class="frame frame--brass">
+              <picture>
+                <source type="image/webp" srcset="assets/img/works/still-life-a-294.webp 294w">
+                <img class="frame__work" src="assets/img/works/still-life-a-294.jpg" width="294" height="402" loading="lazy" decoding="async" alt="من أعمال الطلاب، معرض «بداية 1»، ديسمبر 2022: تفاحة حمراء على قماش أبيض">
+              </picture>
+              <span class="frame__light" aria-hidden="true"></span>
+            </div>
+            <figcaption class="museum-label"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>معرض «بداية 1» · ديسمبر 2022</span></figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--anchor" tabindex="0" data-exhibit style="--x:430; --w:270; --top:176; --xw:554; --ar:1.634; --wm:250; --dm:44; --i:1; --om:-1">
+            <span class="exhibit__lamp" aria-hidden="true"></span>
+            <span class="exhibit__cone" aria-hidden="true"></span>
+            <span class="exhibit__pool" aria-hidden="true"></span>
+            <div class="frame frame--brass">
+              <picture>
+                <source type="image/webp" srcset="assets/img/works/mosaic-800.webp 800w, assets/img/works/mosaic-1600.webp 1600w" sizes="(min-width: 1200px) 24vw, 70vw">
+                <img class="frame__work" src="assets/img/works/mosaic-800.jpg" srcset="assets/img/works/mosaic-800.jpg 800w, assets/img/works/mosaic-1600.jpg 1600w" sizes="(min-width: 1200px) 24vw, 70vw" width="800" height="490" fetchpriority="high" decoding="async" alt="من أعمال الطلاب، المعرض الطلابي السادس، يونيو 2025: امرأة بين إناء وآنية فيها فُرَش رسم، من قطع ملوّنة صغيرة">
+              </picture>
+              <span class="frame__light" aria-hidden="true"></span>
+            </div>
+            <figcaption class="museum-label"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>المعرض الطلابي السادس · يونيو 2025</span></figcaption>
+          </figure>
+          <figure class="exhibit exhibit--object" tabindex="0" data-exhibit style="--x:742; --w:118; --xw:882; --ar:0.779; --wm:116; --i:6">
+            <span class="exhibit__lamp" aria-hidden="true"></span>
+            <span class="exhibit__cone" aria-hidden="true"></span>
+            <span class="exhibit__pool" aria-hidden="true"></span>
+            <div class="object">
+              <picture>
+                <source type="image/webp" srcset="assets/img/works/object-recycled-turtle-1123.webp">
+                <img class="object__img" loading="lazy" src="assets/img/works/object-recycled-turtle-1123.png" width="875" height="1123" decoding="async" alt="من مشروعات النحت لطلاب المستوى الإعدادي، يونيو 2026: سلحفاة خضراء فوق أمواج زرقاء، من خامات معاد توظيفها">
+              </picture>
+            </div>
+            <div class="plinth"></div>
+            <span class="plinth-tag" aria-hidden="true">من أعمال الطلاب</span>
+            <figcaption class="museum-label"><span class="museum-label__text">من مشروعات النحت لطلاب المستوى الإعدادي · خامات معاد توظيفها · يونيو 2026</span></figcaption>
+          </figure>
+
+          <p class="hang__caption">من أعمال الطلاب · معرض «بداية 1» · ديسمبر 2022 · المعرض الطلابي السادس · يونيو 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="facts">
+    <li class="facts__cell"><span class="facts__num">3</span> أقسام</li>
+    <li class="facts__cell"><span class="facts__num">8</span> برامج</li>
+    <li class="facts__cell"><span class="facts__num">7</span> ورش ومعامل</li>
+    <li class="facts__cell"><span class="facts__num">4</span> سنوات</li>
+  </ul>
+</section>
+    <!-- ═══ 13-programs ═══ -->
+<section class="programs room" id="programs" aria-labelledby="programs-title" data-room>
+  <div class="programs__head">
+    <h2 class="section-title display" id="programs-title">ماذا تريد أن تصنع؟</h2>
+    <span class="underline-mark" aria-hidden="true"></span>
+    <p class="programs__intro">ثلاثة أقسام وثمانية برامج. اختر ما يشبهك وادخل قاعته.</p>
+    <div class="filter" role="group" aria-labelledby="programs-title" data-filter>
+      <button class="filter__btn" type="button" data-dept="all" aria-pressed="true">الكل</button>
+      <button class="filter__btn" type="button" data-dept="visual" aria-pressed="false">الفنون البصرية</button>
+      <button class="filter__btn" type="button" data-dept="communication" aria-pressed="false">الاتصالات البصرية</button>
+      <button class="filter__btn" type="button" data-dept="decor" aria-pressed="false">الديكور</button>
+    </div>
+  </div>
+
+  <!--
+    Program cards. Each card is one block: number, title, department key, line, picture.
+    The picture is illustrative (concepts/illustrative/PROVENANCE.md). The card draws the lamp above it.
+    Without JavaScript a card links to its department's text below; with it, the card opens the detail panel.
+  -->
+  <ol class="cards" data-cards>
+    <li class="card" data-dept="visual" style="--i:1">
+      <a class="card__link" href="#dept-visual" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-01-painting-600.webp 600w, assets/img/illustrative/program-01-painting-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-01-painting-600.jpg" srcset="assets/img/illustrative/program-01-painting-600.jpg 600w, assets/img/illustrative/program-01-painting-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">01</span>
+        <span class="card__title">الرسم والتصوير</span>
+        <span class="card__dept">قسم الفنون البصرية</span>
+        <span class="card__line">ترسم وتصوّر، وتعرض أعمالك في معرض الكلية الطلابي.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="visual" style="--i:2">
+      <a class="card__link" href="#dept-visual" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-02-sculpture-600.webp 600w, assets/img/illustrative/program-02-sculpture-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-02-sculpture-600.jpg" srcset="assets/img/illustrative/program-02-sculpture-600.jpg 600w, assets/img/illustrative/program-02-sculpture-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">02</span>
+        <span class="card__title">النحت والأعمال الفنية المركبة</span>
+        <span class="card__dept">قسم الفنون البصرية</span>
+        <span class="card__line">نحت وخزف وفخار وموزاييك، بيديك وبالخامة.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="visual" style="--i:3">
+      <a class="card__link" href="#dept-visual" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-03-book-600.webp 600w, assets/img/illustrative/program-03-book-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-03-book-600.jpg" srcset="assets/img/illustrative/program-03-book-600.jpg 600w, assets/img/illustrative/program-03-book-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">03</span>
+        <span class="card__title">الرسوم التوضيحية والطبعة الفنية (تصميم الكتاب)</span>
+        <span class="card__dept">قسم الفنون البصرية</span>
+        <span class="card__line">حفر وطباعة فنية، وكتاب تصمّمه يدويًّا ورقميًّا.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="communication" style="--i:4">
+      <a class="card__link" href="#dept-communication" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-04-graphic-600.webp 600w, assets/img/illustrative/program-04-graphic-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-04-graphic-600.jpg" srcset="assets/img/illustrative/program-04-graphic-600.jpg 600w, assets/img/illustrative/program-04-graphic-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">04</span>
+        <span class="card__title">تصميم الجرافيك</span>
+        <span class="card__dept">قسم الاتصالات البصرية</span>
+        <span class="card__line">تصميم جرافيكي وتصميم للوسائط بأحدث البرامج المتخصصة.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="communication" style="--i:5">
+      <a class="card__link" href="#dept-communication" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-05-animation-600.webp 600w, assets/img/illustrative/program-05-animation-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-05-animation-600.jpg" srcset="assets/img/illustrative/program-05-animation-600.jpg 600w, assets/img/illustrative/program-05-animation-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">05</span>
+        <span class="card__title">الرسوم المتحركة</span>
+        <span class="card__dept">قسم الاتصالات البصرية</span>
+        <span class="card__line">صناعة أفلام التحريك من الفكرة إلى الشاشة.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="communication" style="--i:6">
+      <a class="card__link" href="#dept-communication" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-06-media-600.webp 600w, assets/img/illustrative/program-06-media-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-06-media-600.jpg" srcset="assets/img/illustrative/program-06-media-600.jpg 600w, assets/img/illustrative/program-06-media-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">06</span>
+        <span class="card__title">فنون الميديا والاتصال</span>
+        <span class="card__dept">قسم الاتصالات البصرية</span>
+        <span class="card__line">تصوير فوتوغرافي وفنون ميديا ووسائط رقمية.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="decor" style="--i:7">
+      <a class="card__link" href="#dept-decor" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-07-interior-600.webp 600w, assets/img/illustrative/program-07-interior-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-07-interior-600.jpg" srcset="assets/img/illustrative/program-07-interior-600.jpg 600w, assets/img/illustrative/program-07-interior-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">07</span>
+        <span class="card__title">العمارة الداخلية</span>
+        <span class="card__dept">قسم الديكور</span>
+        <span class="card__line">تصميم العمارة والديكور للمنازل والفنادق.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+    <li class="card" data-dept="decor" style="--i:8">
+      <a class="card__link" href="#dept-decor" data-card>
+        <span class="card__lamp" aria-hidden="true"></span>
+        <picture class="card__pic">
+          <source type="image/webp" srcset="assets/img/illustrative/program-08-scenography-600.webp 600w, assets/img/illustrative/program-08-scenography-1200.webp 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw">
+          <img src="assets/img/illustrative/program-08-scenography-600.jpg" srcset="assets/img/illustrative/program-08-scenography-600.jpg 600w, assets/img/illustrative/program-08-scenography-1200.jpg 1200w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 82vw" width="600" height="400" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="card__num">08</span>
+        <span class="card__title">الفنون التعبيرية (السينوغرافيا)</span>
+        <span class="card__dept">قسم الديكور</span>
+        <span class="card__line">ديكور وأزياء وسينوغرافيا للسينما والمسرح والتليفزيون.</span>
+        <span class="card__action">ادخل القاعة</span>
+      </a>
+    </li>
+  </ol>
+  <p class="programs__credit">صور بطاقات البرامج صور توضيحية.</p>
+
+  <!-- Department texts: shown as a plain list without JavaScript; the detail panel reads them. -->
+  <div class="depts" data-depts>
+    <article class="dept" id="dept-visual" data-dept="visual">
+      <h3 class="dept__name">قسم الفنون البصرية</h3>
+      <dl class="dept__facts">
+        <dt>ماذا تدرس</dt>
+        <dd data-field="study">مفاهيم الفنون الجميلة المختلفة: النحت، والخزف، والفخار، وصناعة الموزاييك وفن الفسيفساء، وفنون الحفر والطباعة الفنية، وأحدث اتجاهات فن الكتاب الرقمي واليدوي، مع التأكيد على التطبيق الفني والتجاري لتلك الفنون.</dd>
+        <dt>من يلتحق به</dt>
+        <dd data-field="entry">كل شعب الثانوية العامة (الأدبي والعلمي)، مع النجاح في المقررات المؤهلة: أساسيات الرسم وأساسيات الفنون البصرية.</dd>
+      </dl>
+    </article>
+    <article class="dept" id="dept-communication" data-dept="communication">
+      <h3 class="dept__name">قسم الاتصالات البصرية</h3>
+      <dl class="dept__facts">
+        <dt>ماذا تدرس</dt>
+        <dd data-field="study">أحدث النظم التكنولوجية والبرامج المتخصصة في صناعة أفلام التحريك، والتصوير الفوتوغرافي، والتصميم الجرافيكي، وتصميم الوسائط، والرسوم المتحركة، وفنون الميديا والاتصال.</dd>
+        <dt>من يلتحق به</dt>
+        <dd data-field="entry">كل شعب الثانوية العامة (الأدبي والعلمي)، مع النجاح في المقررات المؤهلة: أساسيات التصميم وأساسيات الاتصالات البصرية.</dd>
+      </dl>
+    </article>
+    <article class="dept" id="dept-decor" data-dept="decor">
+      <h3 class="dept__name">قسم الديكور</h3>
+      <dl class="dept__facts">
+        <dt>ماذا تدرس</dt>
+        <dd data-field="study">أحدث البرامج والاتجاهات والمدارس الفنية في تصميم العمارة والديكور للمنازل والفنادق، وتصميم الديكور والأزياء والسينوغرافيا للسينما والمسرح والتليفزيون.</dd>
+        <dt>من يلتحق به</dt>
+        <dd data-field="entry">شعبة علمي (رياضة أو علوم) في الثانوية العامة، مع تقدير <bdi dir="ltr">B-</bdi> على الأقل في المقررات المؤهلة: أساسيات الرسم الهندسي وأساسيات الديكور.</dd>
+      </dl>
+    </article>
+  </div>
+
+  <dialog class="panel" aria-labelledby="panel-title" data-panel>
+    <div class="panel__sheet">
+      <button class="panel__close" type="button" aria-label="إغلاق" data-panel-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="panel__plate">
+        <span class="card__lamp" aria-hidden="true"></span>
+        <div class="panel__pic" data-panel-pic></div>
+      </div>
+      <div class="panel__body">
+        <p class="panel__num" data-panel-num></p>
+        <h3 class="panel__title display" id="panel-title" data-panel-title></h3>
+        <span class="underline-mark" aria-hidden="true"></span>
+        <p class="panel__line" data-panel-line></p>
+        <dl class="panel__facts">
+          <dt>القسم</dt>
+          <dd data-panel-dept></dd>
+          <dt>ماذا تدرس</dt>
+          <dd data-panel-study></dd>
+          <dt>من يلتحق به</dt>
+          <dd data-panel-entry></dd>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+</section>
+    <!-- ═══ 14-workshops ═══ -->
+<section class="workshops room" id="workshops" aria-labelledby="workshops-title" data-room>
+  <div class="dr-head workshops__head">
+    <div class="workshops__text">
+      <h2 class="section-title display" id="workshops-title">سبعة أماكن تصنع فيها بيديك</h2>
+      <span class="underline-mark" aria-hidden="true"></span>
+      <p class="dr-line">الدراسة في الكلية أكاديمية عملية، إلى جانب التدريب العملي الميداني والمشاريع العملية.</p>
+    </div>
+    <!-- The seven workshops and labs from the regulation, as door plaques -->
+    <ul class="plaques" aria-labelledby="workshops-title">
+      <li class="plaque">المراسم</li>
+      <li class="plaque">استوديو التصوير والصوت</li>
+      <li class="plaque">معمل الكمبيوتر</li>
+      <li class="plaque">ورشة النجارة</li>
+      <li class="plaque">ورشة الحدادة</li>
+      <li class="plaque">ورشة النحت والخزف</li>
+      <li class="plaque">ورشة الطباعة</li>
+    </ul>
+  </div>
+
+  <!--
+    The hang: two runs of track on desktop, one row you swipe on a phone.
+    Each exhibit: --w frame width in units of 1/1380 of the wall (about 1px at 1440 wide),
+    --wm frame width on a phone in px, --ar the picture's width / height, --i lamp order.
+    Labels come from the copy deck (section 4). Shared dark-room parts live in 14-workshops.css.
+  -->
+  <div class="dr-hang" tabindex="0" role="group" aria-labelledby="workshops-title">
+    <div class="dr-strip">
+      <span class="track dr-strip__track" aria-hidden="true"></span>
+      <div class="dr-row">
+        <span class="track dr-row__track" aria-hidden="true"></span>
+        <figure class="exhibit dr-ex" style="--w:440; --wm:300; --ar:1.778; --i:1">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/fb-wheel-hands-bw-800.webp 800w, assets/img/photos/fb-wheel-hands-bw-1280.webp 1280w" sizes="(max-width: 899.98px) 300px, 30.6vw">
+              <img class="frame__work" src="assets/img/photos/fb-wheel-hands-bw-800.jpg" srcset="assets/img/photos/fb-wheel-hands-bw-800.jpg 800w, assets/img/photos/fb-wheel-hands-bw-1280.jpg 1280w" sizes="(max-width: 899.98px) 300px, 30.6vw" width="800" height="450" loading="lazy" decoding="async" alt="ورشتا «التشكيل على الدولاب» و«الزخرفة الخزفية»، نوفمبر 2026: يدان تشكّلان الطين على الدولاب، بالأبيض والأسود">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text">ورشتا «التشكيل على الدولاب» و«الزخرفة الخزفية» · نوفمبر 2026 · بعدسة طالبة من الكلية</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:215; --wm:170; --ar:0.845; --i:2">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--brass">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/fb-wheel-pot-800.webp 800w, assets/img/photos/fb-wheel-pot-1217.webp 1217w" sizes="(max-width: 899.98px) 170px, 14.9vw">
+              <img class="frame__work" src="assets/img/photos/fb-wheel-pot-800.jpg" srcset="assets/img/photos/fb-wheel-pot-800.jpg 800w, assets/img/photos/fb-wheel-pot-1217.jpg 1217w" sizes="(max-width: 899.98px) 170px, 14.9vw" width="800" height="947" loading="lazy" decoding="async" alt="ورشتا «التشكيل على الدولاب» و«الزخرفة الخزفية»، نوفمبر 2026: يدان ترفعان جدار إناء من الطين على الدولاب">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text">ورشتا «التشكيل على الدولاب» و«الزخرفة الخزفية» · نوفمبر 2026 · بعدسة طالبة من الكلية</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:330; --wm:260; --ar:1.333; --i:3">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/fb-sculpture-octopus-800.webp 800w, assets/img/photos/fb-sculpture-octopus-1600.webp 1600w" sizes="(max-width: 899.98px) 260px, 22.9vw">
+              <img class="frame__work" src="assets/img/photos/fb-sculpture-octopus-800.jpg" srcset="assets/img/photos/fb-sculpture-octopus-800.jpg 800w, assets/img/photos/fb-sculpture-octopus-1600.jpg 1600w" sizes="(max-width: 899.98px) 260px, 22.9vw" width="800" height="600" loading="lazy" decoding="async" alt="من محاضرات شعبة النحت والتركيب بقسم الفنون البصرية، نوفمبر 2025: طالبة تعمل بأداة دقيقة على مجسّم أخطبوط">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text">من محاضرات شعبة النحت والتركيب بقسم الفنون البصرية · نوفمبر 2025</span></figcaption>
+        </figure>
+      </div>
+      <div class="dr-row">
+        <span class="track dr-row__track" aria-hidden="true"></span>
+        <figure class="exhibit dr-ex" style="--w:275; --wm:215; --ar:1.087; --i:4">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/fb-printmaking-cutting-800.webp 800w, assets/img/photos/fb-printmaking-cutting-961.webp 961w" sizes="(max-width: 899.98px) 215px, 19.1vw">
+              <img class="frame__work" src="assets/img/photos/fb-printmaking-cutting-800.jpg" srcset="assets/img/photos/fb-printmaking-cutting-800.jpg 800w, assets/img/photos/fb-printmaking-cutting-961.jpg 961w" sizes="(max-width: 899.98px) 215px, 19.1vw" width="800" height="736" loading="lazy" decoding="async" alt="ورشة الحفر والطباعة البارزة، ديسمبر 2022: طالبة تحفر وجهًا على لوح أسود">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text">ورشة الحفر والطباعة البارزة · ديسمبر 2022</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:190; --wm:150; --ar:0.75; --i:5">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--brass">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/fb-easel-painting-800.webp 800w, assets/img/photos/fb-easel-painting-960.webp 960w" sizes="(max-width: 899.98px) 150px, 13.2vw">
+              <img class="frame__work" src="assets/img/photos/fb-easel-painting-800.jpg" srcset="assets/img/photos/fb-easel-painting-800.jpg 800w, assets/img/photos/fb-easel-painting-960.jpg 960w" sizes="(max-width: 899.98px) 150px, 13.2vw" width="800" height="1067" loading="lazy" decoding="async" alt="من المحاضرات العملية بقسم الديكور، مايو 2026: طالبة ترسم وجهًا على لوحة فوق حامل الرسم">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text">من المحاضرات العملية بقسم الديكور · مايو 2026</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:290; --ar:1.5; --i:6">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/ceramics-glaze-brush-closeup-800.webp 800w, assets/img/photos/ceramics-glaze-brush-closeup-1600.webp 1600w, assets/img/photos/ceramics-glaze-brush-closeup-2400.webp 2400w" sizes="(max-width: 899.98px) 290px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/ceramics-glaze-brush-closeup-800.jpg" srcset="assets/img/photos/ceramics-glaze-brush-closeup-800.jpg 800w, assets/img/photos/ceramics-glaze-brush-closeup-1600.jpg 1600w, assets/img/photos/ceramics-glaze-brush-closeup-2400.jpg 2400w" sizes="(max-width: 899.98px) 290px, 26.4vw" width="800" height="533" loading="lazy" decoding="async" alt="ورشة الرسم تحت الطلاء الزجاجي، أبريل 2025: يد في قفاز تلوّن قطعة خزفية بالأخضر">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text">ورشة الرسم تحت الطلاء الزجاجي · أبريل 2025</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- ═══ 16-wall-text ═══ -->
+<div class="walltext room">
+  <figure class="walltext__inner">
+    <blockquote class="walltext__quote display"><p>«منارة تعليمية وثقافية لكافة وسائط الفنون»</p></blockquote>
+    <figcaption class="walltext__by">من رؤية الكلية</figcaption>
+  </figure>
+</div>
+    <!-- ═══ 15-life ═══ -->
+<section class="life room" id="life" aria-labelledby="life-title" data-room>
+  <div class="dr-head">
+    <h2 class="section-title display" id="life-title">معارض، وورش، وضيوف من أهل الصنعة</h2>
+    <span class="underline-mark" aria-hidden="true"></span>
+  </div>
+
+  <!-- Six events. Each title links to the faculty's own news post (copy deck section 5). -->
+  <div class="dr-hang" tabindex="0" role="group" aria-labelledby="life-title">
+    <div class="dr-strip">
+      <span class="track dr-strip__track" aria-hidden="true"></span>
+      <div class="dr-row">
+        <span class="track dr-row__track" aria-hidden="true"></span>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:270; --ar:1.5; --i:1">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--brass">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/exhibition-7-film-posters-students-800.webp 800w, assets/img/photos/exhibition-7-film-posters-students-1600.webp 1600w, assets/img/photos/exhibition-7-film-posters-students-2400.webp 2400w" sizes="(max-width: 899.98px) 270px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/exhibition-7-film-posters-students-800.jpg" srcset="assets/img/photos/exhibition-7-film-posters-students-800.jpg 800w, assets/img/photos/exhibition-7-film-posters-students-1600.jpg 1600w, assets/img/photos/exhibition-7-film-posters-students-2400.jpg 2400w" sizes="(max-width: 899.98px) 270px, 26.4vw" width="800" height="533" loading="lazy" decoding="async" alt="المعرض الطلابي السابع، العام الجامعي 2025–2026: طالبات يقفن أمام ملصقات أفلام معروضة على جدار أبيض">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><a class="event__title" href="https://www.nub.edu.eg/ar/افتتاح-المعرض-الطلابي-السابع-بكلية-ال/">المعرض الطلابي السابع</a><span class="event__date">العام الجامعي 2025–2026</span><span class="event__line">نتاج أعمال طلاب الكلية خلال الفصل الدراسي في تخصصات الفنون المختلفة.</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:270; --ar:1.5; --i:2">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/animation-day-table-drawing-sheet-800.webp 800w, assets/img/photos/animation-day-table-drawing-sheet-1600.webp 1600w" sizes="(max-width: 899.98px) 270px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/animation-day-table-drawing-sheet-800.jpg" srcset="assets/img/photos/animation-day-table-drawing-sheet-800.jpg 800w, assets/img/photos/animation-day-table-drawing-sheet-1600.jpg 1600w" sizes="(max-width: 899.98px) 270px, 26.4vw" width="800" height="533" loading="lazy" decoding="async" alt="اليوم السنوي للرسوم المتحركة، 14–15 ديسمبر 2025: أستاذ يشرح لطلاب جالسين حول طاولة عليها ورقة رسم">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><a class="event__title" href="https://www.nub.edu.eg/ar/كلية-الفنون-الجميلة-تحتفي-باليوم-الس/">اليوم السنوي للرسوم المتحركة</a><span class="event__date">14–15 ديسمبر 2025</span><span class="event__line">يومان مع مخرجي رسوم متحركة وإعلانات، نظّمهما قسم الاتصالات البصرية.</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:270; --ar:1.5; --i:3">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/talent-forum-charcoal-portraits-800.webp 800w" sizes="(max-width: 899.98px) 270px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/talent-forum-charcoal-portraits-800.jpg" srcset="assets/img/photos/talent-forum-charcoal-portraits-800.jpg 800w" sizes="(max-width: 899.98px) 270px, 26.4vw" width="800" height="533" loading="lazy" decoding="async" alt="الملتقى الثاني لفنون الموهوبين، 14 ديسمبر 2025: رسوم وجوه بالأبيض والأسود معلّقة على جدار المعرض">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><a class="event__title" href="https://www.nub.edu.eg/ar/كلية-الفنون-الجميلة-تشهدافتتاح-المل/">الملتقى الثاني لفنون الموهوبين</a><span class="event__date">14 ديسمبر 2025</span><span class="event__line">معرض لأعمال طلاب المدارس من بني سويف والمنيا، وجولة تعريفية داخل الكلية.</span></figcaption>
+        </figure>
+      </div>
+      <div class="dr-row">
+        <span class="track dr-row__track" aria-hidden="true"></span>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:270; --ar:1.5; --i:4">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/film-workshop-audience-hall-800.webp 800w, assets/img/photos/film-workshop-audience-hall-1600.webp 1600w" sizes="(max-width: 899.98px) 270px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/film-workshop-audience-hall-800.jpg" srcset="assets/img/photos/film-workshop-audience-hall-800.jpg 800w, assets/img/photos/film-workshop-audience-hall-1600.jpg 1600w" sizes="(max-width: 899.98px) 270px, 26.4vw" width="800" height="449" loading="lazy" decoding="async" alt="ورشة «التذوق السينمائي وحرفية الإخراج»، 9–10 فبراير 2026: قاعة محاضرات ممتلئة بالطلاب، ومتحدث يمسك الميكروفون">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><a class="event__title" href="https://www.nub.edu.eg/ar/التذوق-السينمائي-وحرفية-الإخراج-ورش/">ورشة «التذوق السينمائي وحرفية الإخراج»</a><span class="event__date">9–10 فبراير 2026</span><span class="event__line">قدّمها المخرج السينمائي عادل عوض.</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:270; --ar:1.5; --i:5">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--brass">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/graduation-seminar-studio-paintings-800.webp 800w" sizes="(max-width: 899.98px) 270px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/graduation-seminar-studio-paintings-800.jpg" srcset="assets/img/photos/graduation-seminar-studio-paintings-800.jpg 800w" sizes="(max-width: 899.98px) 270px, 26.4vw" width="800" height="536" loading="lazy" decoding="async" alt="ندوة «مشروع التخرج بين الفكرة والتطبيق»، 15–16 فبراير 2026: طلاب جالسون في المرسم، وخلفهم لوحات كبيرة على الحوامل">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><a class="event__title" href="https://www.nub.edu.eg/ar/مشروع-التخرج-بين-الفكرة-والتطبيق-دع/">ندوة «مشروع التخرج بين الفكرة والتطبيق»</a><span class="event__date">15–16 فبراير 2026</span><span class="event__line">لطلاب الفرقة النهائية، من تنظيم قسم الفنون البصرية.</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:380; --wm:270; --ar:1.5; --i:6">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/photos/ceramics-painting-bisque-vases-800.webp 800w, assets/img/photos/ceramics-painting-bisque-vases-1600.webp 1600w, assets/img/photos/ceramics-painting-bisque-vases-2400.webp 2400w" sizes="(max-width: 899.98px) 270px, 26.4vw">
+              <img class="frame__work" src="assets/img/photos/ceramics-painting-bisque-vases-800.jpg" srcset="assets/img/photos/ceramics-painting-bisque-vases-800.jpg 800w, assets/img/photos/ceramics-painting-bisque-vases-1600.jpg 1600w, assets/img/photos/ceramics-painting-bisque-vases-2400.jpg 2400w" sizes="(max-width: 899.98px) 270px, 26.4vw" width="800" height="533" loading="lazy" decoding="async" alt="ورش الخزف: الرسم تحت الطلاء الزجاجي وصب القوالب، 27–28 أبريل 2025: طلاب يلوّنون أواني خزفية بيضاء حول طاولة طويلة">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><a class="event__title" href="https://www.nub.edu.eg/ar/انطلاق-ورش-عملية-لطلاب-كلية-الفنون-الج/">ورش الخزف: الرسم تحت الطلاء الزجاجي وصب القوالب</a><span class="event__date">27–28 أبريل 2025</span><span class="event__line">تدريب عملي على إعداد القوالب وصب المواد.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <p class="life__more"><a class="btn btn--outline btn--small" href="https://www.nub.edu.eg/ar/programs/كلية-الفنون-الجميلة/news">كل أخبار الكلية</a></p>
+</section>
+    <!-- ═══ 17-admission ═══ -->
+<section class="lit lit--first admission" id="admission" aria-labelledby="admission-title">
+  <!-- The top edge of the lit wall: the dark room above meets the wash light along one track of wall-washers -->
+  <div class="lit-edge lit-edge--top" aria-hidden="true">
+    <span class="lit-edge__track"></span>
+    <span class="lit-edge__wash"></span>
+  </div>
+
+  <div class="lit__inner">
+    <header class="lit-head">
+      <h2 class="lit-title display" id="admission-title">هل أستطيع الالتحاق؟</h2>
+      <span class="underline-mark" aria-hidden="true"></span>
+    </header>
+
+    <!--
+      The checker. Three buttons set the track; the result is copied into the live region from the
+      plain results below (what a visitor sees with JavaScript off), and the eight lit-plaques switch
+      their lamps on or off. Without JavaScript the buttons and hint are hidden and every lit-plaque is lit.
+    -->
+    <div class="checker" data-checker>
+      <div class="checker__ask">
+        <p class="checker__q display" id="checker-q">ما شعبتك في الثانوية العامة؟</p>
+        <div class="checker__choices" role="group" aria-labelledby="checker-q" data-js-only>
+          <button class="checker__btn" type="button" aria-pressed="false" data-track="science">علمي رياضة</button>
+          <button class="checker__btn" type="button" aria-pressed="false" data-track="science">علمي علوم</button>
+          <button class="checker__btn" type="button" aria-pressed="false" data-track="literary">أدبي</button>
+        </div>
+        <div class="checker__result" data-js-only data-checker-box>
+          <div class="checker__live" aria-live="polite" data-checker-result>
+            <p class="checker__hint">اختر شعبتك لترى البرامج المفتوحة أمامك.</p>
+          </div>
+        </div>
+        <dl class="checker__plain" data-checker-plain>
+          <div class="checker__case" data-result="science">
+            <dt>علمي رياضة · علمي علوم</dt>
+            <dd><strong>كل البرامج الثمانية مفتوحة أمامك.</strong> قسم الديكور يقتصر على شعبتك: علمي رياضة أو علمي علوم.</dd>
+          </div>
+          <div class="checker__case" data-result="literary">
+            <dt>أدبي</dt>
+            <dd><strong>ستة برامج مفتوحة أمامك</strong> في قسمَي الفنون البصرية والاتصالات البصرية. قسم الديكور (العمارة الداخلية والفنون التعبيرية) يقتصر على شعبة علمي.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <ol class="lit-plaques" data-plaques>
+        <li class="lit-plaque" data-dept="visual"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">01</span><span class="lit-plaque__name">الرسم والتصوير</span></li>
+        <li class="lit-plaque" data-dept="visual"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">02</span><span class="lit-plaque__name">النحت والأعمال الفنية المركبة</span></li>
+        <li class="lit-plaque" data-dept="visual"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">03</span><span class="lit-plaque__name">الرسوم التوضيحية والطبعة الفنية (تصميم الكتاب)</span></li>
+        <li class="lit-plaque" data-dept="communication"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">04</span><span class="lit-plaque__name">تصميم الجرافيك</span></li>
+        <li class="lit-plaque" data-dept="communication"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">05</span><span class="lit-plaque__name">الرسوم المتحركة</span></li>
+        <li class="lit-plaque" data-dept="communication"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">06</span><span class="lit-plaque__name">فنون الميديا والاتصال</span></li>
+        <li class="lit-plaque" data-dept="decor"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">07</span><span class="lit-plaque__name">العمارة الداخلية</span></li>
+        <li class="lit-plaque" data-dept="decor"><span class="lit-plaque__lamp" aria-hidden="true"></span><span class="lit-plaque__num">08</span><span class="lit-plaque__name">الفنون التعبيرية (السينوغرافيا)</span></li>
+      </ol>
+    </div>
+
+    <div class="admission__needs">
+      <h3 class="lit-sub display">ما المطلوب؟</h3>
+      <ol class="needs">
+        <li>شهادة الثانوية العامة (حديثة) أو ما يعادلها، بمجموع يؤهل للالتحاق بالكلية.</li>
+        <li>اجتياز اختبارات القدرات التي تحددها الكلية.</li>
+        <li>التقديم عن طريق مكتب التنسيق للقبول بالجامعات أو القبول المباشر.</li>
+      </ol>
+    </div>
+
+    <div class="admission__more">
+      <div class="admission__also">
+        <p><strong>المحوّلون من كليات أخرى:</strong> طبقًا لشروط القبول المحددة من كل قسم.</p>
+        <p><strong>الطلاب الوافدون:</strong> يُقبلون من كافة الدول بعد موافقة الإدارة العامة للوافدين والجهات المختصة في دولة الإيفاد.</p>
+      </div>
+      <div class="admission__join">
+        <h3 class="lit-sub display">كيف تلتحق بالقسم؟</h3>
+        <p class="admission__join-text">تدرس المقررات المؤهلة أولًا، ثم تلتحق بالقسم بحسب نتيجتك فيها. يحدد مجلس الكلية أعداد المقبولين في كل قسم سنويًّا.</p>
+        <ul class="doclinks">
+          <li><a class="doclink" href="https://www.nub.edu.eg/wp-content/uploads/2022/08/layht-klyt-alfnwnaljmylt-jamt-alnhdt.pdf"><svg class="doclink__icon" viewBox="0 0 20 24" width="20" height="24" aria-hidden="true" focusable="false"><path d="M3 1.5h9.5l5 5v16H3z M12.5 1.5v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 13h7M6.5 16.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>اللائحة الدراسية (PDF)</span></a></li>
+          <li><a class="doclink" href="https://www.nub.edu.eg/wp-content/uploads/2022/08/الضوابط-المنظمة-لالتحاق-الطلاب-الاقسام-العلمية-بالكلية.pdf"><svg class="doclink__icon" viewBox="0 0 20 24" width="20" height="24" aria-hidden="true" focusable="false"><path d="M3 1.5h9.5l5 5v16H3z M12.5 1.5v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 13h7M6.5 16.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>ضوابط الالتحاق بالأقسام (PDF)</span></a></li>
+        </ul>
+        <a class="btn btn--primary admission__apply" href="https://apply.nub.edu.eg/">قدّم الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- ═══ 18-fees ═══ -->
+<section class="lit fees" id="fees" aria-labelledby="fees-title">
+  <div class="lit__inner">
+    <header class="lit-head">
+      <h2 class="lit-title display" id="fees-title">كم التكلفة؟</h2>
+      <span class="underline-mark" aria-hidden="true"></span>
+    </header>
+
+    <!-- The figure is this stretch's exhibit: a number lettered on the wall, with a museum label under it -->
+    <figure class="fees__exhibit">
+      <p class="fees__figure display"><span class="fees__amount">59,000</span> <span class="fees__unit">جنيه</span></p>
+      <figcaption class="fees__label">للعام الأكاديمي 2026/2027 · للطلاب المصريين</figcaption>
+    </figure>
+
+    <ol class="instal">
+      <li class="instal__cell"><span class="instal__amount display">14,750</span> <span class="instal__when">عند التقديم</span></li>
+      <li class="instal__cell"><span class="instal__amount display">14,750</span> <span class="instal__when">قبل 30 نوفمبر</span></li>
+      <li class="instal__cell"><span class="instal__amount display">14,750</span> <span class="instal__when">قبل 31 يناير</span></li>
+      <li class="instal__cell"><span class="instal__amount display">14,750</span> <span class="instal__when">قبل 30 أبريل</span></li>
+    </ol>
+
+    <p class="fees__note">بخلاف المصروفات الأخرى: رسم القيد للعام الدراسي الأول، و2% من الرسوم لصندوق المبتكرين والنوابغ، ومصروفات أكاديمية 7,600 جنيه لكل فصل دراسي.</p>
+    <p class="lit-source">المصدر: <a href="https://www.nub.edu.eg/ar/المصروفات-الدراسية/">صفحة المصروفات الدراسية بموقع الجامعة</a></p>
+  </div>
+</section>
+    <!-- ═══ 19-path ═══ -->
+<section class="lit path" id="path" aria-labelledby="path-title">
+  <div class="lit__inner">
+    <header class="lit-head">
+      <h2 class="lit-title display" id="path-title">أربع سنوات، تنتهي بمشروع تخرج</h2>
+      <span class="underline-mark" aria-hidden="true"></span>
+    </header>
+
+    <!-- Five stations on one rail, read right to left; the graduation project is the lit node -->
+    <ol class="stations">
+      <li class="station">
+        <span class="station__big station__big--num display">8</span>
+        <span class="station__text">فصول دراسية رئيسية</span>
+        <span class="station__terms" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </li>
+      <li class="station">
+        <span class="station__big display">فصل صيفي</span>
+        <span class="station__text">للتدريب العملي</span>
+      </li>
+      <li class="station">
+        <span class="station__big station__big--num display">160</span>
+        <span class="station__text">ساعة معتمدة</span>
+      </li>
+      <li class="station station--goal">
+        <span class="station__big display">مشروع تخرج</span>
+        <span class="station__text">في تخصصك الدقيق</span>
+      </li>
+      <li class="station station--gpa">
+        <span class="station__text">معدل تراكمي لا يقل عن</span>
+        <span class="station__big station__big--num display">2.00</span>
+      </li>
+    </ol>
+
+    <p class="path__line">نظام الدراسة بالساعات المعتمدة. تمنح جامعة النهضة درجة البكالوريوس في برنامجك.</p>
+  </div>
+</section>
+    <!-- ═══ 20-careers ═══ -->
+<section class="lit lit--last careers" id="careers" aria-labelledby="careers-title">
+  <div class="lit__inner">
+    <h2 class="lit-sub careers__title display" id="careers-title">إلى أين بعد التخرج؟</h2>
+    <ul class="places">
+      <li>المتاحف والمعارض</li>
+      <li>التليفزيون والمسرح والسينما</li>
+      <li>شركات الدعاية والإعلان</li>
+      <li>الصحافة والمجلات</li>
+      <li>المكاتب الهندسية والاستشارية</li>
+      <li>شركات ومصانع الأثاث</li>
+      <li>مصانع السيراميك</li>
+      <li>مصلحة سك العملة</li>
+      <li>العمل الفني الحر</li>
+    </ul>
+    <p class="lit-source">المصدر: <a href="https://www.nub.edu.eg/wp-content/uploads/2022/08/layht-klyt-alfnwnaljmylt-jamt-alnhdt.pdf">اللائحة الدراسية للكلية</a></p>
+  </div>
+
+  <!-- The bottom edge: the wash light runs out and the next dark room begins -->
+  <div class="lit-edge lit-edge--bottom" aria-hidden="true"></div>
+</section>
+    <!-- ═══ 21-meidum ═══ -->
+<!--
+  The Meidum wall: one self-contained block (this file and 21-meidum.css). Delete both to remove it;
+  nothing else links here.
+-->
+<section class="meidum room" id="meidum" aria-labelledby="meidum-title" data-room>
+  <div class="dr-head meidum__head">
+    <h2 class="section-title display meidum__title" id="meidum-title">من هنا بدأت الحكاية</h2>
+    <span class="underline-mark" aria-hidden="true"></span>
+    <p class="dr-line meidum__text">على أرض بني سويف، في ميدوم، رُسمت «إوز ميدوم» قبل نحو 4600 عام، وهي من أشهر أعمال الفن المصري القديم. تبعد ميدوم نحو 50 كيلومترًا عن الجامعة. واليوم يكمل طلابنا الحكاية.</p>
+  </div>
+
+  <div class="meidum__wall">
+    <span class="track meidum__track" aria-hidden="true"></span>
+    <figure class="exhibit meidum__panel" style="--ar:6.489">
+      <span class="meidum__bay" style="--b:0; --i:1" aria-hidden="true"><span class="exhibit__lamp"></span><span class="exhibit__cone"></span></span>
+      <span class="meidum__bay" style="--b:1; --i:2" aria-hidden="true"><span class="exhibit__lamp"></span><span class="exhibit__cone"></span></span>
+      <span class="meidum__bay" style="--b:2; --i:3" aria-hidden="true"><span class="exhibit__lamp"></span><span class="exhibit__cone"></span></span>
+      <span class="meidum__bay" style="--b:3; --i:4" aria-hidden="true"><span class="exhibit__lamp"></span><span class="exhibit__cone"></span></span>
+      <span class="exhibit__pool" aria-hidden="true"></span>
+      <div class="frame frame--brass meidum__frame">
+        <div class="meidum__pan" tabindex="0" role="group" aria-labelledby="meidum-label">
+          <picture>
+            <source type="image/webp" srcset="assets/img/meidum/geese-960.webp 960w, assets/img/meidum/geese-1920.webp 1920w, assets/img/meidum/geese-3848.webp 3848w" sizes="(max-width: 899.98px) 1170px, 86vw">
+            <img class="meidum__img" src="assets/img/meidum/geese-960.jpg" srcset="assets/img/meidum/geese-960.jpg 960w, assets/img/meidum/geese-1920.jpg 1920w, assets/img/meidum/geese-3848.jpg 3848w" sizes="(max-width: 899.98px) 1170px, 86vw" width="960" height="148" loading="lazy" decoding="async" alt="إوز ميدوم: ست إوزات، ثلاث منها متجهات يمينًا وثلاث يسارًا">
+          </picture>
+        </div>
+        <span class="frame__light" aria-hidden="true"></span>
+      </div>
+      <figcaption class="museum-label museum-label--shown meidum__label">
+        <span class="museum-label__text" id="meidum-label">إوز ميدوم · مقبرة نفر ماعت وإتت، ميدوم · الأسرة الرابعة · المتحف المصري بالقاهرة</span>
+        <small class="meidum__credit">الصورة: نسخة مرسومة بريشة تشارلز ك. ويلكنسون، متحف المتروبوليتان للفنون (31.6.8)، ملكية عامة CC0.</small>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+    <!-- ═══ 22-closing ═══ -->
+<section class="closing room" id="contact" aria-labelledby="closing-title" data-room>
+  <!-- The wall continues: four student works, then the empty frame at the left end (copy deck sections 12 and 13) -->
+  <div class="dr-hang" tabindex="0" role="group" aria-labelledby="closing-title">
+    <div class="dr-strip">
+      <span class="track dr-strip__track" aria-hidden="true"></span>
+      <div class="dr-row">
+        <span class="track dr-row__track" aria-hidden="true"></span>
+        <figure class="exhibit dr-ex" style="--w:360; --wm:280; --ar:2.02; --i:1">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/works/photo-pelicans-800.webp 800w, assets/img/works/photo-pelicans-1600.webp 1600w" sizes="(max-width: 899.98px) 280px, 25.0vw">
+              <img class="frame__work frame__work--wm" src="assets/img/works/photo-pelicans-800.jpg" srcset="assets/img/works/photo-pelicans-800.jpg 800w, assets/img/works/photo-pelicans-1600.jpg 1600w" sizes="(max-width: 899.98px) 280px, 25.0vw" width="800" height="450" loading="lazy" decoding="async" alt="من أعمال الطلاب، المعرض الطلابي الثالث لقسم الاتصالات البصرية، 2023: أربع بجعات بيضاء في الماء، بالأبيض والأسود">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>المعرض الطلابي الثالث لقسم الاتصالات البصرية · 2023</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:290; --wm:230; --ar:1.498; --i:2">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/works/photo-fisherman-800.webp 800w, assets/img/works/photo-fisherman-1024.webp 1024w" sizes="(max-width: 899.98px) 280px, 25.0vw">
+              <img class="frame__work frame__work--wm" src="assets/img/works/photo-fisherman-800.jpg" srcset="assets/img/works/photo-fisherman-800.jpg 800w, assets/img/works/photo-fisherman-1024.jpg 1024w" sizes="(max-width: 899.98px) 280px, 25.0vw" width="800" height="600" loading="lazy" decoding="async" alt="من أعمال الطلاب، المعرض الطلابي الثالث لقسم الاتصالات البصرية، 2023: صياد يرفع شبكته عند الغروب على ضفة النهر">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>المعرض الطلابي الثالث لقسم الاتصالات البصرية · 2023</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:185; --wm:150; --ar:0.722; --i:3">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--black">
+            <picture>
+              <source type="image/webp" srcset="assets/img/works/poster-mask-of-the-mind-798.webp 798w" sizes="(max-width: 899.98px) 150px, 12.8vw">
+              <img class="frame__work" src="assets/img/works/poster-mask-of-the-mind-798.jpg" srcset="assets/img/works/poster-mask-of-the-mind-798.jpg 798w" sizes="(max-width: 899.98px) 150px, 12.8vw" width="798" height="1105" loading="lazy" decoding="async" alt="من أعمال الطلاب، قسم الاتصالات البصرية، نوفمبر 2026: ملصق برتقالي، ظل رأس إنسان تخرج منه يد بيضاء ومبانٍ عالية">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>قسم الاتصالات البصرية · نوفمبر 2026</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex" style="--w:170; --wm:140; --ar:0.662; --i:4">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--brass">
+            <picture>
+              <source type="image/webp" srcset="assets/img/works/cloth-on-cube-565.webp 565w" sizes="(max-width: 899.98px) 140px, 11.8vw">
+              <img class="frame__work" src="assets/img/works/cloth-on-cube-565.jpg" srcset="assets/img/works/cloth-on-cube-565.jpg 565w" sizes="(max-width: 899.98px) 140px, 11.8vw" width="565" height="854" loading="lazy" decoding="async" alt="من أعمال الطلاب، المعرض الطلابي السادس، يونيو 2025: وشاح مربّعات ملقى على مكعب أبيض">
+            </picture>
+            <span class="frame__light" aria-hidden="true"></span>
+          </div>
+          <figcaption class="museum-label museum-label--shown"><span class="museum-label__text"><span class="museum-label__who">من أعمال الطلاب · </span>المعرض الطلابي السادس · يونيو 2025</span></figcaption>
+        </figure>
+        <figure class="exhibit dr-ex closing__empty" style="--w:195; --wm:160; --ar:0.75; --i:5">
+          <span class="exhibit__lamp" aria-hidden="true"></span>
+          <span class="exhibit__cone" aria-hidden="true"></span>
+          <span class="exhibit__pool" aria-hidden="true"></span>
+          <div class="frame frame--brass frame--empty"><span class="frame__space"></span></div>
+          <figcaption class="museum-label museum-label--shown closing__here"><span class="museum-label__text">مكانك هنا</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing__band">
+    <div class="closing__call">
+      <h2 class="section-title display closing__title" id="closing-title">الإطار التالي ينتظر عملك</h2>
+      <span class="underline-mark" aria-hidden="true"></span>
+      <div class="closing__actions">
+        <a class="btn btn--primary" href="https://apply.nub.edu.eg/">قدّم الآن</a>
+        <a class="btn btn--outline" href="#fees">المصروفات الدراسية</a>
+        <a class="btn btn--outline" href="tel:19206">اتصل 19206</a>
+      </div>
+    </div>
+    <address class="contact">
+      <p class="contact__row"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>محافظة بني سويف · شرق النيل · طريق النهضة · الرمز البريدي 62517</span></p>
+      <p class="contact__row"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>من السبت إلى الخميس، من 9 صباحًا إلى 4 مساءً</span></p>
+      <p class="contact__row"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 9.6 4.4l1.2 4-2 1.4a11 11 0 0 0 5.4 5.4l1.4-2 4 1.2.6 2.4c-.3 1.4-1.6 2.6-3.1 2.4C10.6 18.4 5.6 13.4 4.8 6.9c-.2-1.5 1-2.8 2.4-3.1z"/></svg><a class="contact__phone" href="tel:19206">19206</a></p>
+      <ul class="contact__social">
+        <li><a href="https://facebook.com/nub.edu.eg">فيسبوك</a></li>
+        <li><a href="https://instagram.com/nub.edu.eg">إنستغرام</a></li>
+        <li><a href="https://www.youtube.com/@nahdauniversity563">يوتيوب</a></li>
+      </ul>
+    </address>
+  </div>
+</section>
+  </main>
+  <!-- ═══ 23-footer ═══ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <img class="site-footer__logo" src="assets/img/brand/logo-nub-white.svg" width="127" height="154" loading="lazy" alt="جامعة النهضة ببني سويف">
+    <div class="site-footer__notes">
+      <p>هذا تصوّر تصميمي مقترح، وليس الموقع الرسمي لجامعة النهضة ببني سويف. المحتوى مأخوذ من الموقع الرسمي nub.edu.eg ومن اللائحة الدراسية للكلية.</p>
+      <p>صور بطاقات البرامج صور توضيحية، تُستبدل بصور من ورش الكلية ومعارضها عند التنفيذ. الأعمال داخل الإطارات من أعمال طلاب الكلية ومعارضهم، وصور الورش والفعاليات من موقع الجامعة وصفحة الكلية.</p>
+    </div>
+    <ul class="site-footer__links">
+      <li><a href="https://www.nub.edu.eg/ar/">الموقع الرسمي للجامعة</a></li>
+      <li><a href="handover.html">ملاحظات التنفيذ</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

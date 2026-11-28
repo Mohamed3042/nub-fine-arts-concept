@@ -1,0 +1,421 @@
+/* ═══ handover.css ═══
+   The implementation note (handover.html). Loaded after site.css and reuses its tokens,
+   fonts, base, the concept strip and the lit wall (.lit, .lit-edge, .lit-title, --lit-*).
+   One readable column on the lit plaster; the before/after pairs break out a little wider. */
+
+html { scroll-padding-block-start: 1.5rem; }
+
+.note {
+  --measure: 40rem;
+  --wide: 64rem;
+  --doc-text: clamp(1.02rem, 0.97rem + 0.25vw, 1.14rem);
+}
+
+/* ── The column ───────────────────────────────────────────────────────────── */
+.doc {
+  max-inline-size: var(--measure);
+  font-size: var(--doc-text);
+  line-height: 1.85;
+}
+.doc p + p,
+.doc p + .doc-list,
+.doc .doc-list + p { margin-block-start: 0.9em; }
+
+.doc a:not(.btn) { text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+.doc strong { font-weight: 700; }
+
+.doc code {
+  padding: 0.05em 0.35em 0;
+  border: 1px solid var(--lit-hairline);
+  border-radius: 3px;
+  background: var(--lit-plaque);
+  color: var(--lit-ink);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.84em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+.doc [lang="en"] { unicode-bidi: isolate; }
+.nums { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ── Head ─────────────────────────────────────────────────────────────────── */
+.doc-back {
+  margin-block-end: clamp(16px, 2vw, 28px);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+.lit .doc-back a { color: var(--lit-text-muted); }
+.doc-head .underline-mark {
+  --underline-w: clamp(64px, 6.5vw, 120px);
+  --underline-h: clamp(6px, 0.5vw, 9px);
+  margin-block-start: clamp(10px, 1vw, 16px);
+}
+.doc-sub {
+  margin-block-start: clamp(16px, 1.6vw, 24px);
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+.doc-lede {
+  margin-block-start: 0.75rem;
+  font-size: 1.08em;
+}
+
+/* ── Contents ─────────────────────────────────────────────────────────────── */
+.toc {
+  margin-block-start: clamp(32px, 3.6vw, 56px);
+  padding-block: 1.1rem 1.2rem;
+  border-block: 1px solid var(--lit-hairline-strong);
+}
+.toc__title {
+  color: var(--lit-text-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+.toc__list {
+  counter-reset: toc;
+  display: grid;
+  gap: 0 2rem;
+  margin-block-start: 0.5rem;
+}
+@media (min-width: 640px) {
+  .toc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
+}
+.toc__list li {
+  counter-increment: toc;
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+.toc__list li::before {
+  content: counter(toc);
+  flex: none;
+  min-inline-size: 1ch;
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.lit .toc__list a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 700;
+  line-height: 1.55;
+  text-decoration-color: oklch(0.29 0.09 255 / 0.3);
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+.doc-section {
+  margin-block-start: clamp(48px, 5.5vw, 88px);
+  padding-block-start: clamp(28px, 3vw, 44px);
+  border-block-start: 1px solid var(--lit-hairline);
+}
+.doc-h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-block-end: 1.1rem;
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.15rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.doc-h2__num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: 3px;
+  background: var(--lit-ink);
+  color: var(--lit-wall);
+  font-size: 0.62em;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  translate: 0 -0.2em;
+  box-shadow: inset 0 -3px 0 var(--nub-yellow);
+}
+.doc-h3 {
+  margin-block: clamp(28px, 2.8vw, 40px) 0.5rem;
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+.doc-h2 + .doc-h3 { margin-block-start: 0.5rem; }
+
+/* Lists with the lit wall's small yellow stud */
+.doc-list { display: grid; gap: 0.6rem; margin-block-start: 0.75rem; }
+.doc-list:not(.doc-list--programs) li {
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+.doc-list:not(.doc-list--programs) li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(0.5lh - 3.5px);
+  inline-size: 7px;
+  block-size: 7px;
+  background: var(--nub-yellow);
+  box-shadow: 0 0 0 1px oklch(0.55 0.12 80 / 0.6);
+}
+.doc-list--programs li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+.doc-list--programs {
+  gap: 0;
+  margin-block: 0.75rem 1rem;
+  border-block-start: 1px solid var(--lit-hairline);
+}
+@media (min-width: 640px) {
+  .doc-list--programs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
+}
+.doc-list--programs li {
+  padding-block: 0.55rem;
+  border-block-end: 1px solid var(--lit-hairline);
+  color: var(--lit-ink);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.doc-list--programs .nums {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9em;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────────── */
+.doc-table {
+  inline-size: 100%;
+  margin-block: 0.9rem 0.4rem;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  line-height: 1.7;
+}
+.doc-table th,
+.doc-table td {
+  padding: 0.7rem 0;
+  border-block-end: 1px solid var(--lit-hairline);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.doc-table :is(th, td):not(:last-child) { padding-inline-end: 1.1rem; }
+.doc-table thead th {
+  padding-block: 0 0.5rem;
+  border-block-end: 1px solid var(--lit-hairline-strong);
+  color: var(--lit-text-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.doc-table tbody th {
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.doc-table td.nums { white-space: nowrap; }
+.doc-table code,
+.font-sample { white-space: nowrap; overflow-wrap: normal; }
+.doc-table .wording {
+  color: var(--lit-ink);
+  font-weight: 700;
+}
+.doc-table--wording td:first-child { inline-size: 38%; color: var(--lit-text-muted); }
+.doc-table--build tbody th { inline-size: 24%; }
+
+/* Phones: each row becomes a short block; the column names move in front of each cell */
+@media (max-width: 559.98px) {
+  .doc-table,
+  .doc-table tbody,
+  .doc-table tr,
+  .doc-table td,
+  .doc-table tbody th { display: block; inline-size: auto; }
+  .doc-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    overflow: clip;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .doc-table { border-block-start: 1px solid var(--lit-hairline-strong); }
+  .doc-table tr {
+    padding-block: 0.85rem;
+    border-block-end: 1px solid var(--lit-hairline);
+  }
+  .doc-table th,
+  .doc-table td { padding: 0; border: 0; }
+  .doc-table :is(th, td):not(:last-child) { padding-inline-end: 0; }
+  .doc-table td.nums { white-space: normal; }
+  .doc-table tr > * + * { margin-block-start: 0.4rem; }
+  .doc-table tr > :first-child {
+    color: var(--lit-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .doc-table tr > * + *::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--lit-text-muted);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+  .doc-table--wording td:first-child { color: var(--lit-text-muted); font-family: var(--font-text); font-weight: 700; font-size: var(--step--1); }
+}
+
+/* ── Points to confirm ────────────────────────────────────────────────────── */
+.confirm { margin-block-start: 1rem; }
+.confirm__item {
+  padding-block: 1.1rem 1.2rem;
+  border-block-start: 1px solid var(--lit-hairline);
+}
+.confirm dt {
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+.confirm dd { margin: 0.45rem 0 0; }
+
+/* ── Before and after ─────────────────────────────────────────────────────── */
+.pair {
+  --pair-w: min(var(--wide), 100vw - 2 * var(--gutter) - 16px);
+  display: grid;
+  gap: clamp(16px, 2.4vw, 36px);
+  inline-size: max(100%, var(--pair-w));
+  margin-block-start: 1rem;
+  margin-inline: calc((100% - max(100%, var(--pair-w))) / 2);
+}
+.pair--desktop { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .pair--desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.pair--phone {
+  grid-template-columns: repeat(2, minmax(0, 17.5rem));
+  justify-content: center;
+}
+
+.shot {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+.shot picture {
+  padding: clamp(4px, 0.5vw, 7px);
+  border: 1px solid var(--lit-hairline);
+  border-radius: 3px;
+  background: var(--lit-plaque);
+  box-shadow:
+    0 18px 30px -20px oklch(0.38 0.03 65 / 0.65),
+    0 2px 4px oklch(0.38 0.03 65 / 0.14);
+}
+.shot img { inline-size: 100%; block-size: auto; border-radius: 1px; }
+.shot figcaption {
+  color: var(--lit-text-muted);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+.shot figcaption strong { color: var(--lit-ink); font-family: var(--font-display); }
+
+/* ── Swatches ─────────────────────────────────────────────────────────────── */
+.swatches {
+  display: grid;
+  gap: 0;
+  margin-block: 0.9rem 0.4rem;
+  border-block-start: 1px solid var(--lit-hairline);
+}
+.swatch {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-areas: "chip name" "chip value" "chip use";
+  column-gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.8rem;
+  border-block-end: 1px solid var(--lit-hairline);
+  line-height: 1.55;
+}
+.swatch__chip {
+  grid-area: chip;
+  align-self: start;
+  inline-size: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--lit-hairline-strong);
+  border-radius: 3px;
+  background: var(--chip);
+  box-shadow: 0 8px 14px -10px oklch(0.38 0.03 65 / 0.6);
+}
+.swatch__name { grid-area: name; color: var(--lit-ink); font-family: var(--font-display); font-weight: 700; }
+.swatch__value {
+  grid-area: value;
+  justify-self: start;
+  color: var(--lit-text);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.swatch__use { grid-area: use; color: var(--lit-text-muted); font-size: 0.92em; }
+
+.font-sample { color: var(--lit-ink); font-size: 1.25em; line-height: 1.3; }
+.font-sample--display { font-family: var(--font-display); font-weight: 900; }
+.font-sample--text { font-family: var(--font-text); font-weight: 700; }
+
+/* ── After the wall: a short dark foot ────────────────────────────────────── */
+.note-foot {
+  padding: clamp(28px, 3vw, 48px) var(--gutter) clamp(36px, 4vw, 64px);
+  background: var(--wall);
+  color: var(--ink-quiet);
+  font-size: var(--step--1);
+  line-height: 1.6;
+  text-align: center;
+}
+.note-foot p + p { margin-block-start: 0.6rem; }
+.note-foot a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: var(--nub-yellow);
+}
+.note-foot a:active { color: var(--nub-yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .note-foot a:hover { color: var(--nub-yellow); }
+}
+
+/* ── Phones ───────────────────────────────────────────────────────────────── */
+@media (max-width: 639.98px) {
+  .note { --doc-text: 1.02rem; }
+  .doc { line-height: 1.8; }
+}
+
+/* ── Print: the note on paper, without the room around it ─────────────────── */
+@media print {
+  .masthead, .skip-link, .lit-edge, .note-foot, .doc-back { display: none; }
+  html, body, .lit { background: #fff; }
+  .lit::after { display: none; }
+  .lit--first, .lit--last { padding-block: 0; }
+  .doc { max-inline-size: none; }
+  .doc-section { break-inside: auto; }
+  .doc-table tr, .confirm__item, .shot { break-inside: avoid; }
+  .pair { inline-size: 100%; margin-inline: 0; }
+}

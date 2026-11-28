@@ -1,0 +1,2889 @@
+/* ═══ 00-tokens.css ═══ */
+/* Tokens. Every room, lamp and frame reads these; a lit wall or the light switch is a token change. */
+
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../fonts/Tajawal-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../fonts/Tajawal-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../fonts/Tajawal-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("../fonts/Tajawal-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Brand (NUB) */
+  --nub-navy: oklch(0.29 0.09 255);      /* #002E5B */
+  --nub-blue: oklch(0.45 0.15 255);      /* #0054A5 */
+  --nub-yellow: oklch(0.85 0.17 85);     /* #FFC72C */
+  --nub-yellow-ink: oklch(0.2 0.03 80);  /* text on yellow */
+
+  /* The dark room: deep warm charcoal with a slight navy tint, never black, never blue */
+  --wall: oklch(0.165 0.012 255);         /* ~#0d1218: navy-black, as in the comps */
+  --wall-deep: oklch(0.135 0.011 255);   /* corners and far wall */
+  --wall-raised: oklch(0.2 0.012 258);   /* plaques and cards */
+  --grain-image: url("../img/texture/plaster-grain.png");
+  --grain-size: 256px;
+  --grain-strength: 0.17;
+
+  /* Light: one warm tungsten colour, used at different strengths */
+  --lamp-hue: 70;
+  --light: oklch(0.86 0.12 var(--lamp-hue));          /* the beam */
+  --light-hot: oklch(0.95 0.06 var(--lamp-hue));      /* lens and frame edge */
+  --pool: oklch(0.62 0.13 58);                         /* warm pool on the wall */
+  --cone-strength: 0.9;
+  --pool-strength: 1;
+
+  /* Ink */
+  --ink: oklch(0.95 0.03 80);            /* soft warm white, #f6ead6 */
+  --ink-muted: oklch(0.82 0.025 80);     /* body text in dark rooms */
+  --ink-quiet: oklch(0.7 0.02 80);       /* museum labels */
+  --hairline: oklch(0.62 0.05 85 / 0.42);
+  --hairline-strong: oklch(0.7 0.07 85 / 0.6);
+  --track: oklch(0.12 0.005 268);
+
+  /* Frames */
+  --wood-a: oklch(0.52 0.08 60);
+  --wood-b: oklch(0.36 0.06 55);
+  --brass-a: oklch(0.8 0.11 85);
+  --brass-b: oklch(0.52 0.09 75);
+  --mat: oklch(0.95 0.012 85);
+
+  /* Type */
+  --font-display: "Alexandria", "Tajawal", system-ui, sans-serif;
+  --font-text: "Tajawal", system-ui, sans-serif;
+  --step--1: clamp(0.78rem, 0.74rem + 0.18vw, 0.86rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --step-1: clamp(1.12rem, 1.04rem + 0.35vw, 1.32rem);
+  --step-2: clamp(1.35rem, 1.15rem + 0.8vw, 1.9rem);
+  --step-3: clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem);
+  --step-h2: clamp(1.9rem, 1.1rem + 1.9vw, 3rem);   /* every room's title, dark rooms and lit wall alike */
+  --room-space: clamp(64px, 7.5vw, 136px);            /* one rhythm between rooms, on both walls */
+  --step-display: clamp(2.85rem, 1.1rem + 3.9vw, 6rem);
+
+  /* Space and shape */
+  --gutter: clamp(16px, 2.05vw, 44px);
+  --page-max: 1720px;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --header-h: clamp(56px, 4.3vw, 72px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lights-duration: 1100ms;
+  --lights-stagger: 150ms;  /* hero at load: 1.6x this */
+}
+
+/* Browsers without oklch() (iOS 15.0-15.3): hex versions of the core colours */
+@supports not (color: oklch(0 0 0)) {
+  :root {
+    --wall: #0b0f14;
+    --wall-deep: #06080d;
+    --wall-raised: #13161c;
+    --ink: #f9edd9;
+    --ink-muted: #cdc3b2;
+    --ink-quiet: #a59d91;
+    --nub-yellow: #ffc31a;
+    --nub-navy: #032b57;
+  }
+}
+
+/* ═══ 01-base.css ═══ */
+/* Base: reset, type, buttons, focus, browser surfaces. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block-start: calc(var(--header-h) + 3rem);
+  background: var(--wall-deep);
+  scrollbar-color: oklch(0.42 0.03 75) var(--wall-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, picture { display: block; max-inline-size: 100%; }
+img { block-size: auto; }
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+
+a { color: inherit; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--nub-yellow); color: var(--nub-yellow-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--nub-yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: var(--step-h2);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+/* Room eyebrow: a small yellow numeral and a muted label above a room's title */
+.eyebrow {
+  color: var(--ink-quiet);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  margin-block-end: clamp(8px, 0.8vw, 14px);   /* same gap to the title as on the lit wall */
+  line-height: 1.4;
+}
+.eyebrow__num {
+  color: var(--nub-yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The short yellow rule under a headline */
+/* the short yellow rule under every room title: one size on both walls */
+h2 + .underline-mark {
+  --underline-w: clamp(64px, 6.5vw, 120px);
+  --underline-h: clamp(6px, 0.5vw, 9px);
+  margin-block-start: clamp(10px, 1vw, 16px);
+}
+.underline-mark {
+  display: block;
+  inline-size: var(--underline-w, 32%);
+  block-size: var(--underline-h, 0.6rem);
+  background: var(--nub-yellow);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  inset-block-start: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--nub-yellow);
+  color: var(--nub-yellow-ink);
+  font-weight: 700;
+  translate: 0 -200%;
+}
+.skip-link:focus,
+.skip-link:focus-visible { translate: 0 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding: 0.55em 1.6em 0.45em;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-s);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn--primary {
+  background: var(--nub-yellow);
+  color: var(--nub-yellow-ink);
+  box-shadow: 0 6px 14px -6px oklch(0 0 0 / 0.6);
+}
+.btn--outline {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn--small {
+  min-block-size: 40px;
+  padding-inline: 1.3em;
+  font-size: var(--step-0);
+}
+.btn--primary:active { background: oklch(0.78 0.16 82); }
+.btn--outline:active { background: oklch(0.95 0.03 80 / 0.12); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: oklch(0.89 0.15 88); }
+  .btn--outline:hover { background: oklch(0.95 0.03 80 / 0.08); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 160ms var(--ease-out), translate 160ms var(--ease-out); }
+  .btn:active { translate: 0 1px; }
+}
+
+/* JavaScript-only controls stay out of the way when scripts do not run */
+/* JS-only controls show, and their plain fallbacks hide, only once their own script has
+   initialised and added its ready class; if site.js fails to load or throws, the fallbacks stay */
+html:not(.checker-ready) [data-js-only] { display: none; }
+
+/* the skip link's target takes focus without drawing a ring round the whole page */
+#main:focus { outline: none; }
+
+/* Browsers without overflow: clip (iOS 15): rooms that clip their light sideways would let
+   the page scroll sideways, so the page itself hides horizontal overflow */
+@supports not (overflow: clip) {
+  html, body { overflow-x: hidden; }
+}
+
+/* ═══ 02-light.css ═══ */
+/* ────────────────────────────────────────────────────────────────────────────
+   The lighting system: rooms, the track, and the exhibit component.
+
+   A room  (.room)        dark plaster wall with grain; anything inside may hang exhibits.
+   A track (.track)       the thin black rail the lamps hang from.
+   An exhibit (.exhibit)  lamp + cone + pool + frame (or object on a plinth) + museum label.
+                          Its geometry comes from custom properties, so swapping a work is
+                          editing one block:
+                            --fw    frame's outer width (length)
+                            --drop  distance from the top of the exhibit (just under the
+                                    track) down to the frame's top edge (length)
+                            --ar    the picture's width / height
+                            --u     the unit the lamp, frame edges and light are measured in
+                                    (about 1px at 1440 wide)
+                          Each placement context (hero hang, cards, later rooms) sets them.
+
+   Light model: the lamp is a black can with a glowing lens; the cone is a soft wall-wash
+   scallop that fades before the frame's upper third; the pool is a warm ellipse behind the
+   upper half of the frame; the frame's top edge catches a hot line; the work itself is only
+   darkened (multiply) toward its lower corners, never veiled; the frame casts a shadow down.
+
+   Lights: every lit layer reads --on (0 = dark, 1 = on). Only opacity animates.
+   With JavaScript off, with reduced motion, or if the script fails, --on stays 1.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Room ─────────────────────────────────────────────────────────────────── */
+.room {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--wall);
+  background-image: radial-gradient(ellipse 85% 70% at 50% 45%, oklch(0.185 0.012 255) 0%, transparent 75%);
+}
+
+/* Plaster grain over the wall and its light; frames and text sit above it */
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--grain-image);
+  background-size: var(--grain-size);
+  opacity: var(--grain-strength);
+}
+
+/* ── Track ────────────────────────────────────────────────────────────────── */
+.track {
+  position: absolute;
+  z-index: 4;
+  block-size: max(4px, calc(4.6 * var(--u)));
+  background: linear-gradient(to bottom, oklch(0.42 0.01 70) 0, oklch(0.2 0.006 70) 22%, oklch(0.09 0.003 268) 60%, oklch(0.06 0 0));
+  border-radius: 1px;
+  box-shadow: 0 calc(3 * var(--u)) calc(5 * var(--u)) oklch(0 0 0 / 0.55);
+}
+
+/* ── Exhibit ──────────────────────────────────────────────────────────────── */
+.exhibit {
+  --on: 1;
+  --stem-h: calc(9 * var(--u));
+  --can-w: calc(17 * var(--u));
+  --can-h: calc(35 * var(--u));
+  --lamp-h: calc(var(--stem-h) + var(--can-h));
+  --frame-w: max(2px, calc(3.5 * var(--u)));
+  --fh: calc((var(--fw) - 2 * var(--frame-w)) / var(--ar) + 2 * var(--frame-w));
+  --beam: calc(var(--drop) - var(--lamp-h));
+
+  position: relative;
+  inline-size: var(--fw);
+  padding-block-start: var(--drop);
+}
+.exhibit:has(.frame--brass) { --frame-w: max(4px, calc(6.2 * var(--u))); }
+
+/* Lights off: only while a script runs, only with motion allowed, only until the room is lit */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.lights-failsafe) [data-room] .exhibit:not(.is-lit),
+  html.js:not(.lights-failsafe) [data-room] .card:not(.is-lit) { --on: 0; }
+}
+
+/* Lamp: a short stem from the track and a matte black can pointing straight down,
+   with a flat warm lens on its underside */
+.exhibit__lamp,
+.card__lamp {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: var(--can-w);
+  block-size: var(--lamp-h);
+  pointer-events: none;
+  background:
+    /* can: matte, a soft sheen down one side */
+    linear-gradient(90deg, oklch(0.09 0 0), oklch(0.2 0.004 70) 30%, oklch(0.13 0.002 70) 55%, oklch(0.07 0 0)) center bottom / 100% var(--can-h) no-repeat,
+    /* stem */
+    linear-gradient(90deg, oklch(0.08 0 0), oklch(0.22 0.005 70), oklch(0.08 0 0)) center top / max(2px, calc(3 * var(--u))) var(--stem-h) no-repeat;
+  border-radius: 0 0 max(1px, calc(2 * var(--u))) max(1px, calc(2 * var(--u)));
+}
+/* the can's top rim */
+.exhibit__lamp::before,
+.card__lamp::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--stem-h);
+  block-size: max(1px, calc(2 * var(--u)));
+  background: oklch(0.3 0.006 70);
+}
+/* lens: a flat warm ellipse on the underside */
+.exhibit__lamp::after,
+.card__lamp::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  inset-block-end: calc(-2.5 * var(--u));
+  inline-size: calc(var(--can-w) * 0.78);
+  block-size: max(3px, calc(5 * var(--u)));
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, oklch(0.98 0.05 90) 0%, oklch(0.9 0.12 80) 55%, oklch(0.75 0.14 70) 100%);
+  box-shadow: 0 calc(1 * var(--u)) calc(4 * var(--u)) oklch(0.85 0.13 75 / 0.55);
+  opacity: var(--on);
+}
+
+/* Cone: a soft wall-wash scallop. It leaves the lens at the lens's width, opens about
+   33 degrees each side, is strongest in the first ~110 units and fades before the
+   frame's upper third. The conic's apex sits above the box so the top is lens-wide. */
+.exhibit__cone {
+  --reach: calc(var(--beam) + var(--fh) * 0.33);
+  --apex: calc(var(--can-w) * 0.39 / 0.65);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--lamp-h);
+  inset-inline: calc((var(--reach) * 0.7 + var(--can-w)) * -1 + var(--fw) / 2);
+  inline-size: auto;
+  block-size: var(--reach);
+  pointer-events: none;
+  background: conic-gradient(
+    from 145deg at 50% calc(var(--apex) * -1),
+    transparent 0deg,
+    oklch(0.55 0.12 58 / 0.2) 8deg,
+    oklch(0.64 0.13 62 / 0.62) 18deg,
+    oklch(0.71 0.125 66 / 0.95) 28deg,
+    oklch(0.76 0.12 70) 35deg,
+    oklch(0.71 0.125 66 / 0.95) 42deg,
+    oklch(0.64 0.13 62 / 0.62) 52deg,
+    oklch(0.55 0.12 58 / 0.2) 62deg,
+    transparent 70deg,
+    transparent 360deg
+  );
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.82) min(calc(110 * var(--u)), 50%), rgb(0 0 0 / 0.5) 82%, transparent 100%),
+    radial-gradient(ellipse 50% 105% at 50% 0, #000 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.82) min(calc(110 * var(--u)), 50%), rgb(0 0 0 / 0.5) 82%, transparent 100%),
+    radial-gradient(ellipse 50% 105% at 50% 0, #000 55%, transparent 100%);
+  mask-composite: intersect;
+  opacity: calc(var(--on) * var(--cone-strength));
+}
+
+/* Pool: where the cone lands. A soft warm ellipse on the wall that starts above the frame
+   (so the cone runs into it without a gap), is brightest behind the frame's upper third,
+   glows beside both sides and fades a little past the bottom edge. */
+.exhibit__pool {
+  position: absolute;
+  z-index: 1;
+  /* the box is larger than the ellipse on every side, so the glow never meets a box edge */
+  inset-block-start: calc(var(--drop) - var(--fh) * 0.6);
+  inset-inline: calc(-70 * var(--u));
+  block-size: calc(var(--fh) * 1.85);
+  pointer-events: none;
+  background:
+    radial-gradient(calc(var(--fw) / 2 + 62 * var(--u)) calc(var(--fh) * 0.85) at 50% calc(var(--fh) * 0.9),
+      oklch(0.78 0.135 70) 0%, oklch(0.66 0.135 64 / 0.9) 30%, oklch(0.5 0.115 58 / 0.55) 58%,
+      oklch(0.36 0.07 56 / 0.2) 80%, transparent 100%);
+  opacity: calc(var(--on) * var(--pool-strength));
+}
+
+/* ── Frame ────────────────────────────────────────────────────────────────── */
+.frame {
+  position: relative;
+  z-index: 3;
+  padding: var(--frame-w);
+  background: linear-gradient(to bottom, oklch(0.42 0.01 70), oklch(0.16 0.004 70) 18%, oklch(0.08 0 0));
+  /* cast shadow: soft and dark, under the bottom edge only */
+  box-shadow:
+    0 calc(var(--fh) * 0.05 + 7 * var(--u)) calc(var(--fh) * 0.06 + 10 * var(--u)) calc(-4 * var(--u)) oklch(0.02 0 0 / 0.92),
+    0 calc(2 * var(--u)) calc(3 * var(--u)) oklch(0 0 0 / 0.55);
+}
+.frame--brass {
+  --frame-w: max(4px, calc(6.2 * var(--u)));
+  background: linear-gradient(to bottom, oklch(0.94 0.08 92) 0%, oklch(0.8 0.12 85) 14%, oklch(0.6 0.1 78) 60%, oklch(0.4 0.07 70) 100%);
+}
+.frame--black { --frame-w: max(2px, calc(3.5 * var(--u))); }
+
+/* Hot line along the whole top edge, with a small glow above it */
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-start: 0;
+  /* the lit top edge: brightest at the centre under the lamp, fading toward the corners,
+     with a soft glow above its middle */
+  inset-block-start: calc(-10 * var(--u));
+  block-size: calc(12 * var(--u));
+  background:
+    linear-gradient(90deg, oklch(0.75 0.1 76 / 0.2) 0%, oklch(0.86 0.1 80 / 0.7) 14%, oklch(0.99 0.07 88) 50%, oklch(0.86 0.1 80 / 0.7) 86%, oklch(0.75 0.1 76 / 0.2) 100%)
+      0 100% / 100% max(1px, calc(1.8 * var(--u))) no-repeat,
+    radial-gradient(ellipse 46% 100% at 50% 100%, oklch(0.9 0.12 82 / 0.55), transparent 72%);
+  opacity: calc(0.25 + var(--on) * 0.75);
+}
+
+.frame picture { position: relative; display: block; }
+.frame__work {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+}
+
+/* Light across the work: full brightness at top centre, darkening (multiply) toward
+   the lower edge, about 42 % at most, with a faint amber tint. Nothing is laid over it. */
+.frame__light {
+  position: absolute;
+  inset: var(--frame-w);
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 100% at 50% -6%,
+    rgb(255 247 230) 0%, rgb(250 236 212) 30%, rgb(220 198 168) 58%, rgb(156 134 110) 82%, rgb(122 104 86) 100%);
+  mix-blend-mode: multiply;
+}
+/* The room's darkness over the work while its lamp is off */
+.frame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: oklch(0.1 0.005 268);
+  opacity: calc((1 - var(--on)) * 0.86);
+  pointer-events: none;
+}
+
+/* ── Object on a plinth ───────────────────────────────────────────────────── */
+.exhibit--object {
+  --plinth-h: calc(69 * var(--u));
+  --oh: calc(var(--fw) / var(--ar));
+  --fh: var(--oh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.exhibit--object .exhibit__pool {
+  inset-inline: calc(-30 * var(--u));
+  inset-block-start: calc(var(--drop) - var(--oh) * 0.1);
+  block-size: calc(var(--oh) * 1.1);
+  background: radial-gradient(closest-side at 50% 40%,
+    oklch(0.55 0.08 66 / 0.6) 0%, oklch(0.45 0.06 60 / 0.3) 55%, transparent 100%);
+}
+.object {
+  position: relative;
+  z-index: 3;
+  inline-size: 100%;
+  margin-block-end: calc(-3 * var(--u));
+}
+.object__img {
+  inline-size: 100%;
+  aspect-ratio: var(--ar);
+  opacity: calc(0.16 + var(--on) * 0.84);
+}
+.plinth {
+  --top-face: max(4px, calc(9 * var(--u)));
+  position: relative;
+  z-index: 3;
+  inline-size: 100%;
+  block-size: var(--plinth-h);
+  /* a stone block under the object's lamp: a lit top face, a front face that darkens
+     downward and toward its sides, a hard edge between them, and a soft shadow on the floor */
+  background:
+    linear-gradient(to bottom, oklch(0.97 0.014 86), oklch(0.89 0.02 82)) top / 100% var(--top-face) no-repeat,
+    linear-gradient(oklch(0.5 0.02 72), oklch(0.5 0.02 72)) 0 var(--top-face) / 100% 1px no-repeat,
+    radial-gradient(ellipse 58% 80% at 50% 0, oklch(0.74 0.04 74 / 0.6), transparent 100%),
+    linear-gradient(to bottom, oklch(0.58 0.024 72), oklch(0.42 0.018 68) 55%, oklch(0.27 0.012 64));
+  box-shadow:
+    inset calc(12 * var(--u)) 0 calc(14 * var(--u)) calc(-8 * var(--u)) oklch(0.18 0.01 70 / 0.55),
+    inset calc(-12 * var(--u)) 0 calc(14 * var(--u)) calc(-8 * var(--u)) oklch(0.18 0.01 70 / 0.55),
+    0 calc(2 * var(--u)) calc(3 * var(--u)) oklch(0 0 0 / 0.65),
+    0 calc(12 * var(--u)) calc(26 * var(--u)) calc(-4 * var(--u)) oklch(0 0 0 / 0.75);
+}
+/* contact shadow of the object on the plinth's top face */
+.plinth::before {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  inset-block-start: 0;
+  block-size: var(--top-face);
+  background: radial-gradient(ellipse 50% 70% at 50% 20%, oklch(0.3 0.02 70 / 0.6), transparent 100%);
+}
+.plinth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: oklch(0.1 0.005 268);
+  opacity: calc((1 - var(--on)) * 0.8);
+}
+
+/* ── Museum label ─────────────────────────────────────────────────────────── */
+/* A short rule under each work; the label line itself shows on hover and keyboard focus */
+.museum-label {
+  position: relative;
+  z-index: 6;
+  margin-block-start: max(8px, calc(12 * var(--u)));
+  block-size: 1px;
+}
+.museum-label::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: max(18px, calc(26 * var(--u)));
+  block-size: 1px;
+  background: var(--hairline-strong);
+}
+.museum-label__text {
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: 0;
+  padding: 3px 8px 2px;
+  border-radius: 3px;
+  background: oklch(0.14 0.006 268 / 0.92);
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  /* never wider than its own work: long event names wrap */
+  inline-size: max-content;
+  max-inline-size: 100%;
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+}
+.exhibit:focus-visible { outline-offset: 6px; }
+.exhibit:focus-visible .museum-label__text { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .exhibit:hover .museum-label__text { opacity: 1; }
+}
+
+/* ── Switching on ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit__lamp::after,
+  .card__lamp::after,
+  .exhibit__cone,
+  .exhibit__pool,
+  .frame::before,
+  .frame::after,
+  .object__img,
+  .plinth::after,
+  .plinth-tag {
+    transition: opacity var(--lights-duration) var(--ease-out);
+    /* --d is set by 02-light.js when the exhibit comes into view */
+    transition-delay: var(--d, calc(var(--i, 0) * var(--lights-stagger) + 200ms));
+  }
+  .museum-label__text { transition: opacity 180ms var(--ease-out); }
+}
+
+/* ── The lit wall's wash light: comes up once as its top threshold enters ──
+   A dim veil over the top of the plaster and the washers' lenses fade from off to on.
+   Text sits above the veil, so nothing waits to be read. */
+.lit-edge--top::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  inset-block-start: var(--track-y);
+  block-size: min(110vh, 900px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, oklch(0.2 0.008 266 / 0.72), oklch(0.2 0.008 266 / 0.4) 40%, transparent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.lights-failsafe) .lit-edge--top:not(.is-lit)::after { opacity: 1; }
+  html.js:not(.lights-failsafe) .lit-edge--top:not(.is-lit) .lit-edge__track::after { opacity: 0; }
+  .lit-edge--top::after,
+  .lit-edge--top .lit-edge__track::after {
+    transition: opacity 1400ms var(--ease-out);
+    transition-delay: var(--d, 200ms);
+  }
+}
+
+/* ═══ 10-concept-strip.css ═══ */
+/* 0. Concept strip: small, calm, always there */
+.masthead {
+  position: relative;
+  z-index: 50;
+  background: var(--wall);
+}
+
+.concept-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem 1rem;
+  padding: 8px var(--gutter);
+  background: oklch(0.12 0.008 268);
+  border-block-end: 1px solid oklch(0.3 0.01 268);
+  color: var(--ink-quiet);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  text-align: center;
+}
+.concept-strip__text--short { display: none; }
+@media (max-width: 699.98px) {
+  /* one line: the short form and the link; the link is a 44 px tap target */
+  .concept-strip { flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.75em; padding: 0 12px; font-size: 12px; line-height: 1.4; min-inline-size: 0; }
+  .concept-strip__text { min-inline-size: 0; }
+  .concept-strip__text--long { display: none; }
+  .concept-strip__text--short { display: inline; }
+  .concept-strip__link { display: inline-flex; align-items: center; min-block-size: 44px; }
+}
+.concept-strip__link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--nub-yellow);
+}
+.concept-strip__link:active { color: var(--nub-yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .concept-strip__link:hover { color: var(--nub-yellow); }
+}
+
+/* ═══ 11-header.css ═══ */
+/* 1. Header: logo and faculty name, five anchors, apply */
+@media (min-width: 900px) {
+  .masthead { position: sticky; inset-block-start: 0; }
+}
+
+.site-header {
+  background: var(--wall);
+  padding-inline: var(--gutter);
+}
+
+.site-header__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  block-size: var(--header-h);
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  border-block-end: 1px solid var(--hairline-strong);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand__logo {
+  inline-size: auto;
+  block-size: calc(var(--header-h) * 0.66);
+}
+.brand__rule {
+  inline-size: 1px;
+  block-size: calc(var(--header-h) * 0.42);
+  background: var(--hairline-strong);
+}
+.brand__faculty {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.site-nav__list {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.2rem, 3.3vw, 3.5rem);
+}
+.site-nav a {
+  display: block;
+  padding-block: 0.5rem;
+  color: var(--ink);
+  font-size: var(--step-1);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a:active { color: var(--nub-yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover { color: var(--nub-yellow); }
+}
+
+.site-header__apply {
+  border-color: var(--nub-yellow);
+  color: var(--nub-yellow);
+}
+
+/* Compact after the hero (set by 11-header.js) */
+/* Only a shadow appears: the bar keeps its height, so nothing on the page moves while you scroll */
+@media (min-width: 900px) {
+  .masthead.is-compact { box-shadow: 0 8px 24px -12px oklch(0 0 0 / 0.8); }
+}
+
+/* Phone: logo, name and apply on one row; the anchors become a row you swipe */
+@media (max-width: 899.98px) {
+  .site-header__bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand apply" "nav nav";
+    block-size: auto;
+    row-gap: 0;
+    padding-block-start: 0.55rem;
+  }
+  .brand { grid-area: brand; }
+  .site-header__apply { grid-area: apply; }
+  .site-nav {
+    grid-area: nav;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* the row is cut at its left edge: a fade there says it scrolls on */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px);
+    mask-image: linear-gradient(to right, transparent 0, #000 56px);
+  }
+  .site-nav { min-inline-size: 0; }
+  .site-nav .site-nav__list {
+    justify-content: flex-start;
+    gap: 1.4rem;
+    padding: 0.25rem var(--gutter) 0.35rem;
+    inline-size: max-content;
+  }
+  .site-nav a { font-size: var(--step-0); }
+  .brand { gap: 0.55rem; }
+  .brand__logo { block-size: 34px; }
+  .brand__faculty { font-size: 1.05rem; }
+  .site-header__apply { min-block-size: 40px; padding-inline: 1em; font-size: 0.95rem; }
+}
+
+/* ═══ 12-hero.css ═══ */
+/* 2. Hero: the first dark room. Headline on the right, the salon hang on the left, facts below. */
+
+.hero {
+  padding-inline: var(--gutter);
+  background-image: radial-gradient(ellipse 60% 75% at 30% 40%, oklch(0.205 0.0075 266) 0%, transparent 75%);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 553fr) minmax(0, 812fr);
+  column-gap: clamp(16px, 2vw, 40px);
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+}
+
+.hero__text {
+  position: relative;
+  z-index: 3;
+  padding-block-start: clamp(20px, 2.3vw, 48px);
+}
+
+.hero__label {
+  color: var(--nub-yellow);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 0.62rem + 0.78vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.hero__title {
+  margin-block-start: clamp(10px, 1.05vw, 22px);
+  font-size: var(--step-display);
+  line-height: 1.27;
+  color: var(--ink);
+}
+.hero__title span { display: block; white-space: nowrap; }
+
+.hero__text .underline-mark {
+  --underline-w: clamp(110px, 12.2vw, 240px);
+  --underline-h: clamp(7px, 0.62vw, 12px);
+  margin-block-start: clamp(4px, 0.55vw, 12px);
+}
+
+.hero__line {
+  margin-block-start: clamp(14px, 1.45vw, 28px);
+  max-inline-size: 38em;
+  color: var(--ink-muted);
+  font-size: clamp(1rem, 1.12vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.2vw, 20px);
+  margin-block-start: clamp(18px, 1.9vw, 34px);
+}
+.hero__actions .btn {
+  min-block-size: clamp(48px, 3.55vw, 64px);
+  min-inline-size: clamp(150px, 15.2vw, 290px);
+}
+.hero__actions .btn--outline { min-inline-size: clamp(140px, 14.4vw, 270px); }
+
+/* ── The hang ──────────────────────────────────────────────────────────────
+   Desktop: one wall, 860 units wide and 482 tall; every exhibit is placed in those units. */
+.hang {
+  container-type: inline-size;
+  position: relative;
+}
+.hang__wall {
+  /* fallback without container units (iOS 15): the hang's share of the content width */
+  --u: calc((min(100vw, 1720px) - 2 * var(--gutter)) * 0.585 / 860);
+  position: relative;
+  block-size: calc(470 * var(--u));
+}
+@supports (width: 1cqw) {
+  .hang__wall { --u: calc(100cqw / 860); }
+}
+.hang .track {
+  inset-block-start: calc(38 * var(--u));
+  inset-inline: calc(-24 * var(--u)) 0;
+}
+.hang .exhibit {
+  --fw: calc(var(--w) * var(--u));
+  --drop: calc((var(--top) - 43) * var(--u));
+  position: absolute;
+  inset-block-start: calc(43 * var(--u));
+  inset-inline-start: calc(var(--x) * var(--u));
+}
+.hang .exhibit--object {
+  inset-block-end: 0;
+  --drop: calc(427 * var(--u) - var(--plinth-h) - var(--oh) + 3 * var(--u));
+  padding-block-start: 0;
+}
+/* The object's wall label: «من أعمال الطلاب» on the wall beside the plinth, in the frame-label
+   manner (a short rule, one line). On hover and focus the full label takes its place. */
+.plinth-tag,
+.hang .exhibit--object .museum-label {
+  position: absolute;
+  z-index: 6;
+  inset-inline-start: auto;
+  inset-inline-end: calc(100% + 16 * var(--u));
+  inset-block-end: calc(var(--plinth-h) * 0.45);
+  margin: 0;
+}
+.plinth-tag {
+  padding-block-start: 8px;
+  color: var(--ink-quiet);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: linear-gradient(var(--hairline-strong), var(--hairline-strong)) right top / max(18px, calc(26 * var(--u))) 1px no-repeat;
+  opacity: calc(0.3 + var(--on) * 0.7);
+}
+.hang .exhibit--object .museum-label { block-size: auto; inline-size: calc(190 * var(--u)); }
+.hang .exhibit--object .museum-label::before { display: none; }
+.hang .exhibit--object .museum-label__text { inset-block-start: auto; inset-block-end: -6px; inset-inline-start: auto; inset-inline-end: 0; }
+.hang .exhibit--object:is(:hover, :focus-visible, :focus-within) .plinth-tag { opacity: 0; }
+.hang .exhibit--wide { display: none; }
+.hang__caption {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: calc(10 * var(--u));
+  inset-inline-start: 0;
+  max-inline-size: calc(715 * var(--u));
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.hang__scroller:focus-visible { outline-offset: -2px; }
+
+/* wide screens: the wall gains room for a fifth frame at the same scale */
+@media (min-width: 1600px) {
+  .hang__wall { --u: calc((min(100vw, 1720px) - 2 * var(--gutter)) * 0.585 / 1000); }
+  @supports (width: 1cqw) { .hang__wall { --u: calc(100cqw / 1000); } }
+  .hang .exhibit {
+    --fw: calc(var(--ww, var(--w)) * var(--u));
+    inset-inline-start: calc(var(--xw, var(--x)) * var(--u));
+  }
+  .hang .exhibit--wide { display: block; }
+}
+
+/* ── Facts row ─────────────────────────────────────────────────────────── */
+.facts {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  border-block: 1px solid var(--hairline-strong);
+}
+.facts__cell {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45em;
+  padding-block: clamp(10px, 0.75vw, 16px);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-2);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.facts__cell + .facts__cell {
+  background: linear-gradient(var(--hairline-strong), var(--hairline-strong)) right center / 1px 52% no-repeat;
+}
+.facts__num {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── Phone and narrow screens: headline first, then the wall as a row you swipe ── */
+@media (max-width: 1199.98px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .hero__text { padding-block-start: 1.4rem; }
+  .hero__label { font-size: clamp(0.85rem, 3.9vw, 1.1rem); text-wrap: balance; }
+  .hero__title { font-size: clamp(2.6rem, 11.4vw, 4.4rem); }
+  .hero__actions .btn { flex: 1 1 9rem; min-inline-size: 0; }
+
+  .hang { margin-inline: calc(var(--gutter) * -1); margin-block-start: 0.75rem; }
+  .hang__scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .hang__scroller::-webkit-scrollbar { display: none; }
+  .hang__wall {
+    --u: 1px;
+    display: flex;
+    align-items: flex-start;
+    gap: 52px;
+    inline-size: max-content;
+    block-size: 392px;
+    padding-inline: calc(var(--gutter) + 12px);
+  }
+  .hang .track { inset-block-start: 0; inset-inline: 0; }
+  .hang .exhibit,
+  .hang .exhibit--wide {
+    --fw: calc(var(--wm) * 1px);
+    --drop: calc(var(--dm) * 1px + var(--lamp-h));
+    display: block;
+    position: relative;
+    inset: auto;
+    flex: none;
+    margin-block-start: 4px;
+    order: var(--om, 0);
+    scroll-snap-align: center;
+  }
+  .hang .exhibit--object {
+    display: flex;
+    align-self: stretch;
+    margin-block-end: 0;
+    --plinth-h: 62px;
+    --drop: calc(330px - var(--plinth-h) - var(--oh) - 50px);
+  }
+  .hang .exhibit--object .museum-label { position: static; inline-size: auto; }
+  .hang .exhibit--object .museum-label__text { position: static; }
+  .plinth-tag { display: none; }
+  .hang .exhibit--object .museum-label__text { text-align: center; }
+  /* phone: each work keeps a one-line label under it */
+  .hang .museum-label { block-size: auto; }
+  .hang .museum-label__text {
+    position: static;
+    display: block;
+    margin-block-start: 12px;
+    padding: 0;
+    background: none;
+    opacity: 1;
+    /* a long event name wraps inside its frame's width instead of running under the next work */
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .hang .museum-label__who { display: none; }
+  .hang__caption {
+    inset-block-end: 4px;
+    inset-inline-start: calc(var(--gutter) + 12px);
+    inline-size: calc(100vw - 2 * var(--gutter) - 24px);
+    text-wrap: balance;
+  }
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+    margin-block-start: 0.5rem;
+  }
+  .facts__cell { padding-block: 0.9rem; }
+  .facts__cell + .facts__cell { background: none; }
+  .facts__cell:nth-child(even) { border-inline-start: 1px solid var(--hairline); }
+  .facts__cell:nth-child(n + 3) { border-block-start: 1px solid var(--hairline); }
+}
+
+/* Touch screens without hover: a tap focuses the work and shows its label */
+.exhibit:focus-within .museum-label__text { opacity: 1; }
+@media (hover: none) {
+  .hang .exhibit:focus .museum-label__text { opacity: 1; }
+}
+
+/* ═══ 13-programs.css ═══ */
+/* 3. Programs: eight room cards in three departments, a filter, and a detail panel */
+
+.programs {
+  padding: clamp(20px, 1.6vw, 36px) var(--gutter) calc(var(--room-space) / 2);
+}
+
+.programs__head,
+.cards,
+.programs__credit,
+.depts {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+}
+.programs__head {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title filter" "mark filter" "intro filter";
+  align-items: end;
+  column-gap: 2rem;
+}
+.programs__head .section-title { grid-area: title; }
+.programs__head .underline-mark { grid-area: mark; }
+.programs__intro {
+  grid-area: intro;
+  margin-block-start: 0.35rem;
+  color: var(--ink-muted);
+  font-size: var(--step-1);
+}
+
+/* Department filter */
+.filter {
+  grid-area: filter;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+html:not(.programs-filter) .filter { display: none; }
+.filter__btn {
+  min-block-size: 44px;
+  padding: 0.35rem 1.1rem 0.25rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.filter__btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: oklch(0.18 0.01 268);
+  font-weight: 700;
+}
+.filter__btn:active { background: oklch(0.95 0.03 80 / 0.14); }
+@media (hover: hover) and (pointer: fine) {
+  .filter__btn[aria-pressed="false"]:hover { border-color: var(--ink); }
+}
+
+/* Cards: 01 sits at the right because the grid follows the page's right-to-left direction */
+.cards {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 0.85vw, 16px);
+  margin-block-start: clamp(18px, 1.8vw, 32px);
+}
+@media (min-width: 1100px) {
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.card { container-type: inline-size; }
+@media (min-width: 1100px) {
+  .card__link { --u: calc((min(100vw, 1720px) - 2 * var(--gutter)) / 4 / 355); }
+}
+@media (max-width: 699.98px) {
+  .card__link { --u: calc(82vw / 355); }
+}
+@supports (width: 1cqw) {
+  .card__link { --u: calc(100cqw / 355); }
+}
+.card[hidden] { display: none; }
+
+.card__link {
+  /* fallback without container units (iOS 15): the card's share of the viewport */
+  --u: calc((100vw - 2 * var(--gutter)) / 2 / 355);
+  --stem-h: calc(4 * var(--u));
+  --can-w: calc(14 * var(--u));
+  --can-h: calc(12 * var(--u));
+  --lamp-h: calc(var(--stem-h) + var(--can-h));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  aspect-ratio: 355 / 300;
+  overflow: hidden;
+  overflow: clip;
+  padding: calc(24 * var(--u)) calc(22 * var(--u)) calc(18 * var(--u));
+  border: 1px solid oklch(0.62 0.05 85 / 0.3);
+  border-radius: var(--radius-m);
+  background: oklch(0.17 0.008 268);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card__link:focus-visible { outline-offset: 4px; border-radius: var(--radius-m); }
+
+
+
+.card__pic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.card__pic img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+/* the picture melts into the plaque */
+.card__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, oklch(0.17 0.008 268) 0%, oklch(0.17 0.008 268 / 0.55) 22%, transparent 42%),
+    radial-gradient(ellipse 75% 70% at 50% 62%, transparent 55%, oklch(0.13 0.008 268 / 0.6) 100%);
+}
+/* the card's own beam, from its lamp down to the exhibit */
+.card__link::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(13 * var(--u));
+  inset-inline: 18%;
+  block-size: 62%;
+  background: conic-gradient(from 160deg at 50% 0, transparent 0deg, oklch(0.88 0.11 75 / 0.32) 14deg, oklch(0.92 0.09 75 / 0.5) 20deg, oklch(0.88 0.11 75 / 0.32) 26deg, transparent 40deg, transparent 360deg);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  opacity: calc(var(--on, 1) * 0.55);
+  pointer-events: none;
+}
+/* darkness while the room's lights are off */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: oklch(0.1 0.005 268);
+  opacity: calc((1 - var(--on, 1)) * 0.82);
+  pointer-events: none;
+}
+
+.card__num,
+.card__title,
+.card__dept,
+.card__line { position: relative; z-index: 2; }
+.card__action { z-index: 2; }
+
+.card__num {
+  color: var(--nub-yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 0.9rem + 0.9vw, 1.9rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.card__title {
+  margin-block-start: 0.35rem;
+  max-inline-size: 15em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 0.85rem + 0.45vw, 1.35rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  text-shadow: 0 1px 12px oklch(0.12 0.008 268 / 0.9);
+}
+.card__dept,
+.card__line { display: none; }
+html:not(.programs-ready) .card__dept,
+html:not(.programs-ready) .card__line {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  text-shadow: 0 1px 8px oklch(0.12 0.008 268);
+}
+.card__action {
+  position: absolute;
+  inset-block-end: calc(14 * var(--u));
+  inset-inline-end: calc(16 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.2em 0.85em 0.1em;
+  border-radius: 999px;
+  background: oklch(0.12 0.008 268 / 0.72);
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+.card__action::after {
+  content: "";
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  rotate: -45deg;
+  margin-inline-start: 0.1em;
+}
+.card__link:active .card__action { background: var(--nub-yellow); color: var(--nub-yellow-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .card__link:hover { border-color: oklch(0.75 0.08 85 / 0.6); }
+  .card__link:hover .card__action { background: var(--nub-yellow); color: var(--nub-yellow-ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card__link::before,
+  .card__link::after {
+    transition: opacity var(--lights-duration) var(--ease-out);
+    transition-delay: var(--d, calc(var(--i, 0) * 140ms + 150ms));
+  }
+  .card__lamp::after { transition-delay: var(--d, calc(var(--i, 0) * 140ms + 150ms)); }
+  .card__link { transition: border-color 200ms var(--ease-out); }
+  .card__action { transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+  .card__pic img { transition: scale 500ms var(--ease-out); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card__link:hover .card__pic img { scale: 1.03; }
+}
+
+/* Department texts: visible as a list without JavaScript, read by the panel with it */
+.depts {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-block-start: 2.5rem;
+}
+html.programs-ready .depts { display: none; }
+.dept__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-1);
+}
+.dept__facts dt,
+.panel__facts dt {
+  margin-block-start: 0.9rem;
+  color: var(--nub-yellow);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+.dept__facts dd,
+.panel__facts dd {
+  color: var(--ink-muted);
+  line-height: 1.75;
+}
+
+/* ── Detail panel: a side sheet from the right on wide screens, a bottom sheet on phones ── */
+.panel {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  inline-size: min(34rem, 100vw);
+  max-inline-size: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-block-size: 100vh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--hairline-strong);
+  background: var(--wall);
+  color: var(--ink);
+  overflow: hidden;
+  overflow: clip;
+}
+.panel::backdrop { background: oklch(0.08 0.006 268 / 0.72); }
+.panel__sheet {
+  position: relative;
+  block-size: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--wall);
+}
+.panel__close {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 0.9rem;
+  inset-inline-end: 0.9rem;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: oklch(0.12 0.008 268 / 0.8);
+  color: var(--ink);
+  cursor: pointer;
+}
+.panel__close:active { background: var(--ink); color: var(--wall); }
+@media (hover: hover) and (pointer: fine) {
+  .panel__close:hover { border-color: var(--ink); }
+}
+.panel__plate {
+  --u: calc(min(34rem, 100vw) / 355);
+  --stem-h: calc(4 * var(--u));
+  --can-w: calc(14 * var(--u));
+  --can-h: calc(12 * var(--u));
+  --lamp-h: calc(var(--stem-h) + var(--can-h));
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+.panel__pic,
+.panel__pic picture,
+.panel__pic img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.panel__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 70%, var(--wall));
+}
+.panel__body { padding: 0 clamp(1.25rem, 4vw, 2.25rem) 2.5rem; }
+.panel__num {
+  color: var(--nub-yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+.panel__title {
+  margin-block-start: 0.4rem;
+  font-size: var(--step-3);
+  line-height: 1.3;
+}
+.panel__body .underline-mark { --underline-w: 4.5rem; --underline-h: 0.4rem; margin-block-start: 0.7rem; }
+.panel__line {
+  margin-block-start: 1rem;
+  font-size: var(--step-1);
+  font-weight: 500;
+  color: var(--ink);
+}
+.panel__facts { margin-block-start: 0.6rem; }
+.panel__facts dd { font-size: var(--step-0); }
+
+.panel {
+  opacity: 0;
+  transition:
+    opacity 0.25s var(--ease-out),
+    translate 0.32s var(--ease-out),
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+.panel::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.25s var(--ease-out),
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+.panel[open],
+.panel[open]::backdrop { opacity: 1; }
+@starting-style {
+  .panel[open],
+  .panel[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel { translate: 2.5rem 0; }
+  .panel[open] { translate: 0 0; }
+  @starting-style {
+    .panel[open] { translate: 2.5rem 0; }
+  }
+}
+
+html.panel-open { overflow: hidden; overflow: clip; }
+
+/* ── Phone: one swipe row of cards ── */
+@media (max-width: 699.98px) {
+  .programs__head {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "mark" "intro" "filter";
+    row-gap: 0.35rem;
+  }
+  .filter {
+    margin-block-start: 0.8rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filter__btn { flex: none; }
+  .cards {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .card { flex: 0 0 82%; scroll-snap-align: start; }
+  .panel {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: 100vw;
+    block-size: 92vh;
+    block-size: 92dvh;
+    border: 0;
+    border-block-start: 1px solid var(--hairline-strong);
+    border-start-start-radius: 18px;
+    border-start-end-radius: 18px;
+  }
+  .panel__plate { --u: calc(100vw / 355); }
+}
+@media (max-width: 699.98px) and (prefers-reduced-motion: no-preference) {
+  .panel { translate: 0 3rem; }
+  .panel[open] { translate: 0 0; }
+  @starting-style {
+    .panel[open] { translate: 0 3rem; }
+  }
+}
+
+/* the disclosure beside the pictures, in the manner of a museum credit; shown in every filter state */
+.programs__credit {
+  margin-block-start: clamp(14px, 1.2vw, 20px);
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ═══ 14-workshops.css ═══ */
+/* 4. Workshops: seven door plaques and a hang of real workshop photos.
+   This file also holds the parts every later dark room shares (dr- prefix):
+     .dr-head        a room's eyebrow, title and line
+     .dr-hang        the wall: runs of track on desktop, one row you swipe on a phone
+     .dr-row         one run of track with its exhibits, hung on a common centre line
+     .dr-ex          placement of a lighting-system .exhibit inside a run
+     .museum-label--shown   the label stays visible under the frame (variant of 02-light's label) */
+
+/* ── Room head ─────────────────────────────────────────────────────────── */
+.dr-head {
+  position: relative;
+  z-index: 3;
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+}
+.dr-line {
+  margin-block-start: 0.45rem;
+  max-inline-size: 40em;
+  color: var(--ink-muted);
+  font-size: var(--step-1);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ── The wall ──────────────────────────────────────────────────────────── */
+.dr-hang {
+  container-type: inline-size;
+  position: relative;
+  z-index: 3;
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  margin-block-start: clamp(28px, 3vw, 56px);
+}
+.dr-hang:focus-visible { outline-offset: 4px; }
+.dr-strip__track { display: none; }
+
+.dr-row {
+  /* 1 unit = 1/1380 of the wall: about 1px at 1440 wide */
+  --u: calc((min(100vw, 1720px) - 2 * var(--gutter)) / 1380);   /* fallback without container units (iOS 15) */
+  --mid: 270;          /* centre line of the frames, in units below the track */
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  padding-block-end: calc(36 * var(--u));
+}
+.dr-row + .dr-row { margin-block-start: calc(26 * var(--u)); }
+.dr-row__track { inset-block-start: 0; inset-inline: 0; }
+
+.dr-ex {
+  --fw: calc(var(--w) * var(--u));
+  --drop: calc(var(--mid) * var(--u) - var(--fh) / 2);
+  flex: none;
+  margin-block-start: max(4px, calc(4.6 * var(--u)));
+}
+
+/* Visible label: a short rule, then the line(s), right-aligned under the frame */
+.museum-label--shown { block-size: auto; padding-block-start: 9px; }
+.museum-label--shown .museum-label__text {
+  position: static;
+  display: block;
+  /* never wider than its own frame, at any size: long event names wrap */
+  inline-size: auto;
+  max-inline-size: 100%;
+  padding: 0;
+  background: none;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: normal;
+  text-wrap: pretty;
+  opacity: 1;
+}
+
+@supports (width: 1cqw) {
+  .dr-row { --u: calc(100cqw / 1380); }
+}
+
+/* ── Door plaques ──────────────────────────────────────────────────────── */
+.workshops {
+  padding: calc(var(--room-space) / 2) var(--gutter);
+}
+.plaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: clamp(20px, 2vw, 36px);
+}
+.plaque {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-block-size: 52px;
+  padding: 0.5em 1.45em 0.4em;
+  border: 1px solid oklch(0.66 0.08 82 / 0.5);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, oklch(0.27 0.012 75), oklch(0.205 0.009 70));
+  box-shadow:
+    inset 0 1px 0 oklch(0.8 0.07 85 / 0.28),
+    0 7px 10px -5px oklch(0 0 0 / 0.7);
+  color: var(--brass-a);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 0.8rem + 0.25vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+/* two brass screws, one at each end */
+.plaque::before,
+.plaque::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-block-start: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, oklch(0.88 0.08 88), oklch(0.5 0.08 75) 70%);
+  box-shadow: 0 1px 1px oklch(0 0 0 / 0.6);
+}
+.plaque::before { inset-inline-start: 8px; }
+.plaque::after { inset-inline-end: 8px; }
+
+/* ── Phone and tablet: one row you swipe (right to left), each work under its lamp ── */
+@media (max-width: 899.98px) {
+  .plaques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .plaque { min-block-size: 48px; padding-inline: 1.4em; font-size: 0.92rem; white-space: normal; text-wrap: balance; }
+  .plaque:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; inline-size: calc(50% - 4px); }
+
+  .dr-hang {
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: calc(var(--gutter) + 12px);
+    scrollbar-width: none;
+  }
+  .dr-hang::-webkit-scrollbar { display: none; }
+  .dr-hang:focus-visible { outline-offset: -2px; }
+  .dr-strip {
+    --u: 1px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 46px;
+    inline-size: max-content;
+    padding-inline: calc(var(--gutter) + 12px);
+    padding-block-end: 28px;
+  }
+  .dr-strip__track { display: block; inset-block-start: 0; inset-inline: 0; }
+  .dr-row { --u: 1px; display: contents; }
+  .dr-row__track { display: none; }
+  .dr-ex {
+    --mid: 190;
+    --fw: calc(var(--wm) * 1px);
+    scroll-snap-align: center;
+  }
+  .museum-label--shown .museum-label__text { inline-size: 100%; max-inline-size: none; font-size: 12.5px; }
+}
+
+/* Student photographs: the frame window crops off the strip that carries the faculty's watermark
+   (top-left corner); the picture is anchored to its bottom edge. Set --ar on the figure to the cropped ratio. */
+.frame__work--wm { object-position: 50% 100%; }
+
+/* ═══ 15-life.css ═══ */
+/* 5. Life in the faculty: six real events, each a photo under its lamp with a museum label
+   (title linking to the faculty's news post, date, one line). Uses the dr- parts in 14-workshops.css. */
+
+.life {
+  padding: calc(var(--room-space) / 2) var(--gutter) calc(var(--room-space) / 2);
+}
+.life .dr-row { --mid: 262; }
+
+/* Event label: title (a link), date, one line */
+.life .museum-label--shown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block-start: 6px;
+}
+.event__title {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration-line: underline;
+  text-decoration-color: oklch(0.7 0.07 85 / 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-wrap: balance;
+}
+.event__title:active { color: var(--nub-yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .event__title:hover { text-decoration-color: var(--nub-yellow); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .event__title { transition: text-decoration-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+}
+.event__date {
+  color: var(--nub-yellow);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.event__line {
+  margin-block-start: 2px;
+  color: var(--ink-quiet);
+  font-size: 13.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.life__more {
+  position: relative;
+  z-index: 3;
+  max-inline-size: var(--page-max);
+  margin: clamp(8px, 1vw, 20px) auto 0;
+}
+.life__more .btn { min-block-size: 44px; }
+
+@media (max-width: 899.98px) {
+  .life .dr-ex { --mid: 178; }
+  .event__title { font-size: 1rem; }
+  .life__more { margin-block-start: 4px; }
+}
+
+/* ═══ 16-wall-text.css ═══ */
+/* 6. Wall text: the line from the faculty's vision, lettered on the wall like matte vinyl.
+   No lamp and no glow: the lettering sits under the plaster grain, so it reads as applied to the wall. */
+
+.walltext {
+  padding: calc(var(--room-space) / 2) var(--gutter);
+  background-image: none;
+}
+.walltext__inner {
+  position: relative;
+  z-index: 1; /* under the grain (.room::after, z-index 2) */
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+}
+.walltext__quote {
+  margin: 0;
+  max-inline-size: 16em;
+  color: oklch(0.84 0.016 80);   /* matte off-white vinyl, a step under the page's ink */
+  font-size: clamp(2.1rem, 0.9rem + 4.4vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.walltext__by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: clamp(14px, 1.6vw, 28px);
+  color: var(--ink-quiet);
+  font-size: var(--step-0);
+  font-weight: 500;
+}
+.walltext__by::before {
+  content: "";
+  inline-size: 28px;
+  block-size: 1px;
+  background: var(--hairline-strong);
+}
+
+/* ═══ 17-admission.css ═══ */
+/* ────────────────────────────────────────────────────────────────────────────
+   7. The lit wall (shared by 17 to 20) and Admission.
+
+   One stretch of warm plaster under a wash light, for reading. Each of the four sections
+   paints the same wall (an even field that falls off a little toward both side edges), so
+   they read as one continuous wall. The top edge (here) is a track of wall-washers whose
+   scallops are where the light meets the dark room above; the bottom edge (in 20) is the
+   light running out into the next dark room.
+
+   --lit-* tokens are local to the lit wall until the lead moves them into 00-tokens.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --lit-wall: oklch(0.955 0.012 84);           /* warm plaster under the wash, ~#f4efe6 */
+  --lit-wall-edge: oklch(0.915 0.016 80);      /* where the wash falls off at the side edges */
+  --lit-hot: oklch(0.985 0.018 90);            /* right under a washer */
+  --lit-plaque: oklch(0.985 0.006 88);         /* label boards */
+  --lit-ink: var(--nub-navy);                  /* headlines, numerals */
+  --lit-text: oklch(0.3 0.03 258);             /* body text, ~#262f3f */
+  --lit-text-muted: oklch(0.43 0.025 258);     /* labels, sources; 7:1 on the wall */
+  --lit-hairline: oklch(0.29 0.09 255 / 0.18);
+  --lit-hairline-strong: oklch(0.29 0.09 255 / 0.42);
+  --lit-shade: oklch(0.38 0.03 65);            /* daylight shadow colour, used at low alpha */
+  --lit-grain-strength: 0.2;
+  --lit-edge-top: clamp(150px, 13vw, 250px);   /* height of the light-meets-dark band at the top */
+  --lit-edge-bottom: clamp(140px, 12vw, 230px);
+  --lit-wash-period: clamp(150px, 19vw, 360px); /* spacing of the wall-washers along the track */
+  --lit-space: var(--room-space);      /* between the wall's sections */
+}
+
+/* ── The wall ─────────────────────────────────────────────────────────────── */
+.lit {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: var(--lit-space) var(--gutter) 0;
+  background-color: var(--lit-wall);
+  background-image: linear-gradient(to left, var(--lit-wall-edge), transparent 22%, transparent 78%, var(--lit-wall-edge));
+  color: var(--lit-text);
+  color-scheme: light;
+}
+.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--grain-image);
+  background-size: var(--grain-size);
+  opacity: var(--lit-grain-strength);
+}
+.lit__inner {
+  position: relative;
+  z-index: 3;
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+}
+/* sections after the first are separated by a hairline across the wall */
+.lit:not(.lit--first, .careers) > .lit__inner {
+  border-block-start: 1px solid var(--lit-hairline);
+  padding-block-start: var(--lit-space);
+}
+.lit:not(.lit--first) { padding-block-start: 0; }
+
+.lit--first { padding-block-start: calc(var(--lit-edge-top) + clamp(28px, 3vw, 56px)); }
+.lit--last { padding-block-end: calc(var(--lit-edge-bottom) + clamp(40px, 4vw, 72px)); }
+
+/* Browser surfaces on the light wall */
+.lit :focus-visible { outline-color: var(--nub-navy); }
+.lit ::selection { background: var(--nub-yellow); color: var(--nub-yellow-ink); }
+.lit a:not(.btn) {
+  color: var(--lit-ink);
+  text-decoration-color: oklch(0.29 0.09 255 / 0.45);
+  text-underline-offset: 0.35em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lit a:not(.btn):hover { text-decoration-color: var(--nub-yellow); text-decoration-thickness: 2px; }
+}
+.lit a:not(.btn):active { color: oklch(0.38 0.12 255); }
+.lit .btn--primary {
+  box-shadow: 0 10px 20px -12px oklch(0.38 0.05 70 / 0.7), 0 1px 2px oklch(0.38 0.05 70 / 0.25);
+}
+
+/* ── Top edge: dark room above, a track of wall-washers, their scallops of light ── */
+.lit-edge {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.lit-edge--top {
+  --track-y: 38%;
+  inset-block-start: 0;
+  block-size: var(--lit-edge-top);
+  /* the dark wall, warming as it nears the track where the washers spill a little light upward */
+  /* plain fallback for browsers without color-mix() (iOS 15) */
+  background: linear-gradient(to bottom, #0b0f14 0%, #0b0f14 12%, #191c21 20%, #35383a 27%, #5f6060 33%, #80807e var(--track-y), transparent var(--track-y));
+  background: linear-gradient(to bottom,
+    var(--wall) 0%,
+    var(--wall) 12%,
+    color-mix(in oklch, var(--wall) 94%, var(--lit-wall)) 20%,
+    color-mix(in oklch, var(--wall) 82%, var(--lit-wall)) 27%,
+    color-mix(in oklch, var(--wall) 64%, var(--lit-wall)) 33%,
+    color-mix(in oklch, var(--wall) 50%, var(--lit-wall)) var(--track-y),
+    transparent var(--track-y));
+}
+.lit-edge__track {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-start: calc(var(--track-y) - 3px);
+  block-size: 22px;
+  background:
+    /* the rail */
+    linear-gradient(to bottom, oklch(0.42 0.01 70), oklch(0.16 0.004 268) 40%, oklch(0.07 0 0)) center top / 100% 6px no-repeat,
+    /* washer heads, one per period, hanging under the rail: a short neck and a can tilted to the wall */
+    linear-gradient(90deg, transparent calc(50% - 2px), oklch(0.12 0 0) calc(50% - 2px), oklch(0.12 0 0) calc(50% + 2px), transparent calc(50% + 2px)) center 6px / var(--lit-wash-period) 4px repeat-x,
+    linear-gradient(to bottom, oklch(0.3 0.008 70), oklch(0.12 0.004 268) 45%, oklch(0.07 0 0)) center 10px / 36px 10px no-repeat,
+    linear-gradient(90deg, transparent calc(50% - 18px), oklch(0.13 0.004 268) calc(50% - 18px), oklch(0.22 0.006 70) 50%, oklch(0.09 0 0) calc(50% + 18px), transparent calc(50% + 18px)) center 10px / var(--lit-wash-period) 10px repeat-x,
+    /* the rail's own soft shadow on the plaster */
+    linear-gradient(to bottom, oklch(0.2 0.02 70 / 0.35), transparent) center 6px / 100% 5px no-repeat;
+}
+/* the washers' warm lenses, facing the wall */
+.lit-edge__track::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 19px;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent calc(50% - 14px), oklch(0.95 0.08 88) calc(50% - 14px), oklch(0.95 0.08 88) calc(50% + 14px), transparent calc(50% + 14px)) center / var(--lit-wash-period) 100% repeat-x;
+  opacity: 0.9;
+}
+/* Under the track: the scallops. Bright arcs under each washer, softer V-shapes between them,
+   both fading out so the wall below is evenly lit. */
+.lit-edge__wash {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--track-y);
+  inset-block-end: 0;
+  background:
+    radial-gradient(ellipse 30% 70% at 50% 0, var(--lit-hot) 0%, oklch(0.975 0.03 86 / 0.75) 40%, transparent 100%) center top / var(--lit-wash-period) 100% repeat-x,
+    radial-gradient(ellipse 50% 125% at 50% 0, transparent 58%, oklch(0.8 0.03 72 / 0.85) 100%) center top / var(--lit-wash-period) 100% repeat-x,
+    linear-gradient(to bottom, oklch(0.86 0.025 75), transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 30%, rgb(0 0 0 / 0.3) 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 30%, rgb(0 0 0 / 0.3) 65%, transparent 100%);
+}
+
+/* ── Section head: room number, Kufi headline in navy, the short yellow rule ── */
+.lit-head { max-inline-size: 64rem; }
+.lit-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  color: var(--lit-text-muted);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-0);
+  line-height: 1.4;
+}
+.lit-eyebrow__num {
+  color: var(--lit-ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.lit-title {
+  margin-block-start: clamp(8px, 0.8vw, 14px);
+  color: var(--lit-ink);
+  font-size: var(--step-h2);
+  line-height: 1.25;
+}
+.lit-head .underline-mark {
+  margin-block-start: clamp(10px, 1vw, 16px);
+}
+.lit-sub {
+  color: var(--lit-ink);
+  font-size: clamp(1.4rem, 1.05rem + 1.05vw, 2.1rem);
+  line-height: 1.3;
+}
+.lit-source {
+  margin-block-start: clamp(20px, 2vw, 32px);
+  color: var(--lit-text-muted);
+  font-size: var(--step--1);
+}
+.lit strong { color: var(--lit-ink); font-weight: 700; }
+
+/* ── Admission: the checker ───────────────────────────────────────────────── */
+.checker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 56px) clamp(32px, 4.5vw, 96px);
+  margin-block-start: clamp(32px, 3.6vw, 64px);
+}
+@media (min-width: 1000px) {
+  .checker { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+}
+
+.checker__q {
+  color: var(--lit-ink);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.checker__choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-block-start: clamp(14px, 1.3vw, 22px);
+}
+.checker__btn {
+  min-block-size: 56px;
+  padding: 0.5em 0.6em 0.4em;
+  border: 1.5px solid var(--lit-hairline-strong);
+  border-radius: var(--radius-s);
+  background: oklch(0.985 0.006 88 / 0.7);
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 6px 14px -10px oklch(0.38 0.03 65 / 0.55);
+}
+.checker__btn[aria-pressed="true"] {
+  border-color: var(--lit-ink);
+  background: var(--lit-ink);
+  color: var(--lit-wall);
+}
+.checker__btn:active { background: oklch(0.29 0.09 255 / 0.12); }
+.checker__btn[aria-pressed="true"]:active { background: oklch(0.34 0.1 255); }
+@media (hover: hover) and (pointer: fine) {
+  .checker__btn[aria-pressed="false"]:hover { border-color: var(--lit-ink); background: var(--lit-plaque); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .checker__btn { transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+}
+
+/* the result: a label board under the buttons; its height is held so nothing below jumps */
+.checker__result {
+  display: grid;
+  margin-block-start: clamp(14px, 1.3vw, 22px);
+  padding: 1rem 1.15rem 0.9rem;
+  border: 1px solid var(--lit-hairline);
+  border-radius: 3px;
+  background: var(--lit-plaque);
+  box-shadow: 0 14px 26px -18px oklch(0.38 0.03 65 / 0.6), 0 1px 2px oklch(0.38 0.03 65 / 0.14);
+  font-size: var(--step-1);
+  line-height: 1.7;
+}
+.checker__live,
+.checker__sizer { grid-area: 1 / 1; }
+.checker__sizer { visibility: hidden; }
+.checker__live { align-self: center; }
+.checker__hint { color: var(--lit-text-muted); }
+/* phone: a compact board; it still reserves exactly the longest answer at this width */
+@media (max-width: 699.98px) {
+  .checker__result { padding: 0.75rem 0.95rem 0.7rem; font-size: var(--step-0); line-height: 1.55; }
+  .checker__answer strong { font-size: var(--step-1); }
+}
+.checker__answer strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-2);
+  line-height: 1.35;
+}
+
+/* Without JavaScript: both results as plain text. With it: the region above carries the answer. */
+html.checker-ready .checker__plain { display: none; }
+.checker__plain { margin-block-start: 1rem; display: grid; gap: 1rem; }
+.checker__case {
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--lit-hairline);
+}
+.checker__case dt {
+  color: var(--lit-text-muted);
+  font-size: var(--step-0);
+  font-weight: 700;
+}
+.checker__case dd { margin: 0.2rem 0 0; font-size: var(--step-1); }
+
+/* ── The eight plaques: each under its own small picture light ── */
+.lit-plaques {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 24px) clamp(12px, 1.2vw, 20px);
+}
+@media (min-width: 640px) {
+  .lit-plaques { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.lit-plaque {
+  --on: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-block-size: 8.4rem;
+  margin-block-start: 18px;              /* room for the picture light */
+  padding: 1.05rem 0.95rem 0.9rem;
+  border: 1px solid var(--lit-hairline);
+  border-radius: 3px;
+  background: var(--lit-plaque);
+  box-shadow:
+    0 16px 22px -16px oklch(0.38 0.03 65 / 0.6),
+    0 2px 3px oklch(0.38 0.03 65 / 0.12);
+}
+.lit-plaque.is-off { --on: 0; }
+
+/* the picture light: a slim brass hood on two arms fixed to the board's top edge,
+   its warm lens on the underside of the hood */
+.lit-plaque__lamp {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -15px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 44%;
+  block-size: 7px;
+  border-radius: 4px 4px 3px 3px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, oklch(0.9 0.07 88), oklch(0.7 0.1 80) 45%, oklch(0.48 0.07 72));
+  box-shadow: 0 2px 3px oklch(0.35 0.03 65 / 0.35);
+}
+.lit-plaque__lamp::before {
+  content: "";
+  position: absolute;
+  inset-inline: 16%;
+  inset-block-start: 6px;
+  block-size: 10px;
+  background:
+    linear-gradient(oklch(0.58 0.08 75), oklch(0.45 0.06 70)) left / 2px 100% no-repeat,
+    linear-gradient(oklch(0.58 0.08 75), oklch(0.45 0.06 70)) right / 2px 100% no-repeat;
+}
+.lit-plaque__lamp::after {
+  content: "";
+  position: absolute;
+  inset-inline: 8%;
+  inset-block-start: 6px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: oklch(0.95 0.1 88);
+  box-shadow: 0 2px 6px oklch(0.88 0.13 80 / 0.85);
+  opacity: var(--on);
+}
+/* the warm light the lamp lays across the top of the board */
+.lit-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 70% 75% at 50% 0, oklch(0.93 0.07 80 / 0.55), oklch(0.97 0.03 85 / 0.2) 55%, transparent 100%);
+  opacity: var(--on);
+  pointer-events: none;
+}
+/* lamp off: the board falls into shade */
+.lit-plaque::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  /* deepest where the lamp would have lit it, as a board in shadow on a lit wall */
+  background: linear-gradient(to bottom, oklch(0.36 0.025 62 / 0.62), oklch(0.42 0.02 62 / 0.46) 60%, oklch(0.45 0.02 62 / 0.4));
+  opacity: calc(1 - var(--on));
+  pointer-events: none;
+}
+.lit-plaque__num,
+.lit-plaque__name { position: relative; z-index: 1; }
+.lit-plaque__num {
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-1);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.lit-plaque__num::after {
+  content: "";
+  display: block;
+  inline-size: 18px;
+  block-size: 3px;
+  margin-block-start: 0.45rem;
+  background: var(--nub-yellow);
+  opacity: calc(0.2 + var(--on) * 0.8);
+}
+.lit-plaque__name {
+  color: var(--lit-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.88rem, 0.82rem + 0.2vw, 1rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lit-plaque::before,
+  .lit-plaque::after,
+  .lit-plaque__lamp::after,
+  .lit-plaque__num::after { transition: opacity 520ms var(--ease-out); }
+  .lit-plaque:nth-child(8)::after,
+  .lit-plaque:nth-child(8)::before,
+  .lit-plaque:nth-child(8) .lit-plaque__lamp::after { transition-delay: 90ms; }
+}
+
+/* ── Requirements ─────────────────────────────────────────────────────────── */
+.admission__needs {
+  margin-block-start: clamp(56px, 6vw, 108px);
+  padding-block-start: clamp(28px, 2.6vw, 44px);
+  border-block-start: 1px solid var(--lit-hairline);
+}
+.needs {
+  counter-reset: need;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-block-start: clamp(14px, 1.4vw, 24px);
+}
+@media (min-width: 900px) {
+  .needs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 56px); }
+}
+.needs li {
+  counter-increment: need;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.9rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--lit-hairline);
+  font-size: var(--step-1);
+  line-height: 1.65;
+}
+@media (min-width: 900px) {
+  .needs li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0;
+    border: 0;
+  }
+}
+.needs li::before {
+  content: counter(need);
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3.2rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+@media (min-width: 900px) {
+  .needs li::before {
+    padding-block-end: 0.9rem;
+    margin-block-end: 0.9rem;
+    border-block-end: 1px solid var(--lit-hairline-strong);
+  }
+}
+
+/* ── Also, and how department placement works ─────────────────────────────── */
+.admission__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 4vw, 64px) clamp(32px, 4.5vw, 96px);
+  margin-block-start: clamp(36px, 4vw, 72px);
+}
+@media (min-width: 1000px) {
+  .admission__more { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.admission__also {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  max-inline-size: 36rem;
+  font-size: var(--step-0);
+  line-height: 1.75;
+}
+.admission__also p {
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--lit-hairline);
+}
+.admission__also strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
+.admission__join { max-inline-size: 44rem; }
+.admission__join-text {
+  margin-block-start: 0.8rem;
+  max-inline-size: 38em;
+  font-size: var(--step-1);
+  line-height: 1.75;
+}
+.doclinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-block-start: 1.2rem;
+}
+.lit .doclink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.doclink__icon { flex: none; inline-size: 1.15em; block-size: auto; }
+.admission__apply { margin-block-start: clamp(22px, 2vw, 32px); min-inline-size: 12rem; }
+
+@media (max-width: 639.98px) {
+  :root { --lit-edge-top: 128px; --lit-wash-period: 140px; }
+  .lit--first { padding-block-start: calc(var(--lit-edge-top) + 8px); }
+  .checker__btn { font-size: var(--step-0); min-block-size: 52px; padding-inline: 0.3em; white-space: nowrap; }
+  .lit-plaque { min-block-size: 6.6rem; padding: 0.85rem 0.8rem 0.75rem; }
+  .admission__apply { inline-size: 100%; }
+}
+
+/* Browsers without oklch() (iOS 15.0-15.3): hex versions of the lit wall's colours */
+@supports not (color: oklch(0 0 0)) {
+  :root {
+    --lit-wall: #f4f0e7;
+    --lit-wall-edge: #e9e2d7;
+    --lit-plaque: #fcfaf6;
+    --lit-text: #242e3d;
+    --lit-text-muted: #47505e;
+  }
+}
+
+/* ═══ 18-fees.css ═══ */
+/* 8. Fees, on the lit wall: the yearly figure is the exhibit, lettered large on the plaster,
+   with a museum label under it; the four instalments run along one rail, in order of date. */
+
+.fees .lit__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-end: clamp(8px, 1vw, 16px);
+}
+@media (min-width: 1000px) {
+  .fees .lit__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "head    exhibit"
+      "instal  instal"
+      "note    note"
+      "source  source";
+    column-gap: clamp(32px, 4.5vw, 96px);
+    align-items: end;
+  }
+  .fees .lit-head { grid-area: head; align-self: start; }
+  .fees__exhibit { grid-area: exhibit; }
+  .instal { grid-area: instal; }
+  .fees__note { grid-area: note; }
+  .fees .lit-source { grid-area: source; }
+}
+
+.fees__exhibit {
+  margin: clamp(28px, 3vw, 48px) 0 0;
+  justify-self: start;
+}
+@media (min-width: 1000px) {
+  .fees__exhibit { margin-block-start: 0; justify-self: end; }
+}
+.fees__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.28em;
+  color: var(--lit-ink);
+  line-height: 1;
+}
+.fees__amount {
+  font-size: clamp(4.4rem, 2.2rem + 8.4vw, 10.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+.fees__unit {
+  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.6rem);
+  font-weight: 700;
+}
+/* museum label: a short rule and one line of small text */
+.fees__label {
+  margin-block-start: clamp(14px, 1.3vw, 22px);
+  padding-block-start: 0.7rem;
+  background: linear-gradient(var(--lit-hairline-strong), var(--lit-hairline-strong)) top right / 2.4rem 1px no-repeat;
+  color: var(--lit-text-muted);
+  font-size: var(--step-0);
+  font-weight: 500;
+}
+:dir(ltr) .fees__label { background-position: top left; }
+
+/* Instalments: four equal cells on one rail, a yellow stud where each falls due */
+.instal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-block-start: clamp(40px, 4.4vw, 80px);
+}
+@media (min-width: 700px) {
+  .instal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.instal__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: clamp(22px, 2vw, 34px) 0 clamp(18px, 1.6vw, 26px);
+  padding-inline-end: 1rem;
+  border-block-start: 1.5px solid var(--lit-hairline-strong);
+}
+.instal__cell::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: 0;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--nub-yellow);
+  box-shadow: 0 0 0 2px var(--lit-ink);
+}
+.instal__amount {
+  color: var(--lit-ink);
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.instal__when {
+  color: var(--lit-text-muted);
+  font-size: var(--step-0);
+  font-weight: 500;
+}
+
+.fees__note {
+  max-inline-size: 52em;
+  margin-block-start: clamp(18px, 1.6vw, 28px);
+  font-size: var(--step-0);
+  line-height: 1.8;
+}
+.fees .lit-source { margin-block-start: 0.6rem; }
+
+/* ═══ 19-path.css ═══ */
+/* 9. The four years, on the lit wall: five stations on one rail, read right to left.
+   The rail is a navy hairline; each station hangs from a stud on it; the graduation
+   project's stud is the yellow one. On phones the rail turns and runs down the right edge. */
+
+.stations {
+  --stud: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: clamp(36px, 4vw, 72px);
+}
+@media (min-width: 900px) {
+  .stations {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 40px);
+  }
+  /* the rail */
+  .stations::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--stud) / 2 - 1px);
+    block-size: 2px;
+    background: var(--lit-ink);
+    opacity: 0.85;
+  }
+}
+
+.station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-block: calc(var(--stud) + clamp(18px, 1.8vw, 30px)) 0;
+}
+/* the stud on the rail */
+.station::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--stud);
+  block-size: var(--stud);
+  border-radius: 50%;
+  background: var(--lit-wall);
+  box-shadow: inset 0 0 0 2px var(--lit-ink);
+}
+.station--goal::before {
+  background: var(--nub-yellow);
+  box-shadow: inset 0 0 0 2px var(--lit-ink), 0 0 0 5px oklch(0.85 0.17 85 / 0.3);
+}
+
+.station__big {
+  color: var(--lit-ink);
+  font-size: clamp(1.65rem, 1.2rem + 1.15vw, 2.5rem);
+  line-height: 1.15;
+}
+.station__big--num {
+  font-size: clamp(2.8rem, 1.9rem + 2.6vw, 4.6rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.station__text {
+  color: var(--lit-text);
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* eight semesters drawn as eight small blocks, in four pairs (one pair a year) */
+.station__terms {
+  display: flex;
+  gap: 3px;
+  margin-block-start: 0.6rem;
+}
+.station__terms i {
+  inline-size: 11px;
+  block-size: 18px;
+  border-radius: 1px;
+  background: var(--lit-ink);
+  opacity: 0.85;
+}
+.station__terms i:nth-child(2n):not(:last-child) { margin-inline-end: 7px; }
+
+.path__line {
+  max-inline-size: 46em;
+  margin-block-start: clamp(36px, 3.6vw, 64px);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--lit-hairline);
+  font-size: var(--step-1);
+  line-height: 1.75;
+}
+
+/* Phone: the rail runs down the right edge, each station beside its stud */
+@media (max-width: 899.98px) {
+  .stations::before {
+    content: "";
+    position: absolute;
+    inset-block: 6px 14px;
+    inset-inline-start: calc(var(--stud) / 2 - 1px);
+    inline-size: 2px;
+    background: var(--lit-ink);
+    opacity: 0.85;
+  }
+  .station {
+    padding-block: 0 clamp(26px, 6vw, 36px);
+    padding-inline-start: calc(var(--stud) + 18px);
+  }
+  .station::before { inset-block-start: 0.55rem; }
+  .station:last-child { padding-block-end: 0; }
+}
+
+/* ═══ 20-careers.css ═══ */
+/* 10. Where graduates work: nine places set like a list of lenders on a gallery wall.
+   Then the bottom edge of the lit wall: the wash runs out into the next dark room. */
+
+.careers .lit__inner { padding-block-start: clamp(56px, 6vw, 104px); }
+.careers__title { max-inline-size: 30rem; }
+.careers__title::after {
+  content: "";
+  display: block;
+  inline-size: clamp(48px, 4.5vw, 80px);
+  block-size: clamp(5px, 0.4vw, 7px);
+  margin-block-start: clamp(10px, 0.9vw, 14px);
+  background: var(--nub-yellow);
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  column-gap: clamp(24px, 3vw, 56px);
+  margin-block-start: clamp(24px, 2.4vw, 40px);
+  border-block-start: 1px solid var(--lit-hairline-strong);
+}
+.places li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: clamp(14px, 1.2vw, 20px);
+  border-block-end: 1px solid var(--lit-hairline);
+  color: var(--lit-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+/* a small square stud before each place */
+.places li::before {
+  content: "";
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  background: var(--nub-yellow);
+  box-shadow: 0 0 0 1px oklch(0.55 0.12 80 / 0.6);
+  translate: 0 -0.2em;
+}
+@media (min-width: 1000px) {
+  .places { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Bottom edge: no line and no wave; the wash simply falls away into the dark */
+.lit-edge--bottom {
+  inset-block-end: 0;
+  block-size: var(--lit-edge-bottom);
+  /* plain fallback for browsers without color-mix() (iOS 15) */
+  background: linear-gradient(to bottom, transparent 0%, rgb(120 104 86 / 0.05) 12%, rgb(96 82 66 / 0.16) 26%, rgb(62 52 42 / 0.34) 40%,
+    rgb(11 15 20 / 0.5) 54%, rgb(11 15 20 / 0.68) 68%, rgb(11 15 20 / 0.86) 82%, rgb(11 15 20 / 0.96) 92%, #0b0f14 100%);
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    oklch(0.62 0.04 66 / 0.05) 12%,
+    oklch(0.55 0.04 64 / 0.16) 26%,
+    oklch(0.42 0.03 62 / 0.34) 40%,
+    color-mix(in oklch, var(--wall) 50%, transparent) 54%,
+    color-mix(in oklch, var(--wall) 68%, transparent) 68%,
+    color-mix(in oklch, var(--wall) 86%, transparent) 82%,
+    color-mix(in oklch, var(--wall) 96%, transparent) 92%,
+    var(--wall) 100%);
+}
+/* the grain stays on the plaster only, so the dark room below begins clean */
+.lit--last::after {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--lit-edge-bottom));
+  mask-image: linear-gradient(to top, transparent 0, #000 var(--lit-edge-bottom));
+}
+
+/* ═══ 21-meidum.css ═══ */
+/* 11. The Meidum wall: one self-contained block (21-meidum.html + this file). Delete both to remove it.
+   The geese panel hangs in a thin brass frame under a short row of lamps, as in E-works.png.
+   Variant of the lighting system: .meidum__bay carries one lamp and one cone over a quarter
+   (desktop) or half (phone) of the panel, so a very wide exhibit takes several lamps. */
+
+.meidum {
+  padding: calc(var(--room-space) / 2) var(--gutter) clamp(24px, 3vw, 56px);
+}
+.meidum__head { text-align: start; }
+.meidum__title { font-size: var(--step-h2); line-height: 1.25; }
+.meidum__text {
+  margin-block-start: clamp(14px, 1.4vw, 26px);
+  max-inline-size: 46em;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.meidum__wall {
+  container-type: inline-size;
+  position: relative;
+  z-index: 3;
+  max-inline-size: var(--page-max);
+  margin: clamp(32px, 3.4vw, 64px) auto 0;
+}
+.meidum__wall { --u: calc((min(100vw, 1720px) - 2 * var(--gutter)) / 1380); }   /* fallback without container units (iOS 15) */
+@supports (width: 1cqw) {
+  .meidum__wall { --u: calc(100cqw / 1380); }
+}
+.meidum__track { inset-block-start: 0; inset-inline: 0; }
+
+.meidum__panel {
+  --pw: calc(1240 * var(--u));
+  --fw: var(--pw);
+  --drop: calc(112 * var(--u));
+  margin-block-start: max(4px, calc(4.6 * var(--u)));
+  margin-inline-start: calc(40 * var(--u));
+}
+.meidum__bay {
+  --fw: calc(var(--pw) / 4);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--b) * var(--pw) / 4);
+  inline-size: var(--fw);
+  block-size: 0;
+}
+/* the panel is wide and short: a lower, broader pool */
+/* (the panel's pool is the shared one: it reaches up to the lamps, so the cones meet it) */
+
+.meidum__pan { position: relative; }
+.meidum__pan:focus-visible { outline-offset: 2px; }
+.meidum__img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+}
+
+.meidum__label .museum-label__text { max-inline-size: 46em; font-size: 14px; color: var(--ink-muted); }
+.meidum__credit {
+  display: block;
+  margin-block-start: 4px;
+  max-inline-size: 60em;
+  color: var(--ink-quiet);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Phone and tablet: the frame fills the width and the panel pans sideways inside it */
+@media (max-width: 899.98px) {
+  .meidum__wall { --u: 1px; margin-inline: calc(var(--gutter) * -1 + 8px); }
+  .meidum__panel {
+    --pw: calc(100vw - 16px);
+    --pan-h: clamp(150px, 44vw, 230px);
+    --fh: calc(var(--pan-h) + 2 * var(--frame-w));
+    --drop: 96px;
+    margin-inline-start: 0;
+  }
+  @supports (width: 1cqw) { .meidum__panel { --pw: 100cqw; } }
+  .meidum__bay { --fw: calc(var(--pw) / 2); inset-inline-start: calc(var(--b) * var(--pw) / 2); }
+  .meidum__bay:nth-of-type(n + 3) { display: none; }
+  .meidum__panel > .exhibit__pool { inset-inline: -20px; }
+  .meidum__pan {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .meidum__pan::-webkit-scrollbar { display: none; }
+  .meidum__img {
+    inline-size: calc(var(--pan-h) * var(--ar));
+    max-inline-size: none;
+    block-size: var(--pan-h);
+  }
+  .meidum__label { padding-inline: 8px; }
+  .meidum__label .museum-label__text { font-size: 13px; }
+}
+
+/* ═══ 22-closing.css ═══ */
+/* 12. Closing: the wall goes on with four student works and ends, at its left end, with an empty
+   brass frame under its own lamp: «مكانك هنا». Then the call to apply and the contact details.
+   Variant of the lighting system: .frame--empty is a brass frame with nothing in it; the lit wall
+   shows through, with a faint shadow inside the moulding. */
+
+.closing {
+  padding: clamp(16px, 2vw, 40px) var(--gutter) calc(var(--room-space) / 2);
+}
+.closing .dr-hang { margin-block-start: 0; }
+.closing .dr-row { --mid: 272; }
+
+/* the empty frame */
+.frame--empty {
+  padding: 0;
+  border: var(--frame-w) solid oklch(0.7 0.1 82);
+  border-image: linear-gradient(to bottom, oklch(0.94 0.08 92) 0%, oklch(0.8 0.12 85) 14%, oklch(0.6 0.1 78) 60%, oklch(0.4 0.07 70) 100%) 1;
+  background: none;
+}
+.frame--empty::before { inset-block-start: calc(var(--frame-w) * -1); inset-inline: calc(var(--frame-w) * -1); }
+.frame--empty::after { inset: calc(var(--frame-w) * -1); }
+.frame__space {
+  display: block;
+  aspect-ratio: var(--ar);
+  box-shadow:
+    inset 0 calc(7 * var(--u)) calc(12 * var(--u)) oklch(0.05 0 0 / 0.55),
+    inset 0 0 calc(3 * var(--u)) oklch(0.05 0 0 / 0.5);
+}
+/* in an empty frame the lamp washes the bare wall: light falls from the top edge and fades down */
+.closing__empty .exhibit__pool {
+  inset-block-start: calc(var(--drop) - var(--fh) * 0.5);
+  block-size: calc(var(--fh) * 1.6);
+  background: radial-gradient(ellipse 50% 34% at 50% 38%,
+    oklch(0.7 0.12 68 / 0.7) 0%, oklch(0.55 0.1 60 / 0.32) 45%, transparent 100%);
+}
+.closing__here .museum-label__text {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+/* ── Call and contact ──────────────────────────────────────────────────── */
+.closing__band {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 2rem clamp(24px, 4vw, 80px);
+  max-inline-size: var(--page-max);
+  margin: clamp(32px, 3.5vw, 64px) auto 0;
+  padding-block-start: clamp(28px, 3vw, 48px);
+  border-block-start: 1px solid var(--hairline);
+}
+.closing__title { font-size: var(--step-h2); line-height: 1.25; }
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: clamp(20px, 2vw, 36px);
+}
+
+.contact {
+  font-style: normal;
+  color: var(--ink-muted);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+.contact__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 6px;
+}
+.contact__icon {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 0.2em;
+  fill: none;
+  stroke: var(--brass-a);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact__phone {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block: -10px;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-block-start: 10px;
+  padding-inline-start: 32px;
+}
+.contact__social a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.contact__social a:active { background: oklch(0.95 0.03 80 / 0.12); }
+@media (hover: hover) and (pointer: fine) {
+  .contact__social a:hover { border-color: var(--ink); }
+  .contact__phone:hover { color: var(--nub-yellow); }
+}
+
+@media (max-width: 899.98px) {
+  .closing .dr-ex { --mid: 192; }
+  /* phone: the empty frame opens the row, right above its title, instead of waiting four swipes away */
+  .closing__empty { order: -1; }
+  .closing__band { grid-template-columns: minmax(0, 1fr); margin-block-start: 20px; }
+  .closing__actions .btn { flex: 1 1 100%; }
+  .contact__social { padding-inline-start: 0; }
+}
+
+/* ═══ 23-footer.css ═══ */
+/* 13. Footer with the concept note */
+.site-footer {
+  padding: clamp(28px, 3vw, 48px) var(--gutter) clamp(32px, 3.5vw, 56px);
+  background: oklch(0.13 0.008 268);
+  border-block-start: 1px solid var(--hairline);
+  color: var(--ink-quiet);
+  font-size: var(--step--1);
+  line-height: 1.8;
+}
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.25rem 2.5rem;
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+}
+.site-footer__logo { inline-size: auto; block-size: 52px; opacity: 0.85; }
+.site-footer__notes { display: grid; gap: 0.4rem; max-inline-size: 70ch; }
+.site-footer__links { display: grid; gap: 0.25rem; }
+.site-footer__links a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: var(--hairline-strong);
+}
+.site-footer__links a:active { color: var(--nub-yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__links a:hover { color: var(--nub-yellow); }
+}
+@media (max-width: 699.98px) {
+  .site-footer__inner { grid-template-columns: 1fr; }
+}
+
+/* Phones: footer and source links are 44 px tap targets */
+@media (max-width: 899.98px) {
+  .site-footer__links { gap: 0; }
+  .site-footer__links a,
+  .lit-source a,
+  .meidum__credit a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
